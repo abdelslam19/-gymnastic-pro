@@ -451,7 +451,7 @@
             "GYM-1002": { customer: "بطل الجمباز", step: 2, eta: "متبقي 2 - 3 أيام عمل", note: "جاري تجهيز وتغليف المنتجات في المخزن." }
         };
 
-        const PRODUCTS = [
+        const DEFAULT_PRODUCTS = [
             { id: 1, name: "بودرة ماغنيسيوم نقية (بلوك 8 قطع)", category: "chalk", price: 380, oldPrice: 450, badge: "الأكثر مبيعاً", image: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=700&q=80", description: "ماغنيسيوم طبيعي 100% لثبات مثالي لليدين أثناء تمارين العقلة والحلق." },
             { id: 2, name: "جوانتي جمباز جلد طبيعي احترافي", category: "grips", price: 520, oldPrice: 650, badge: "جديد", image: "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=700&q=80", description: "حماية فائقة لراحة اليد والمعصم من الاحتكاك والتمزق أثناء التمرين." },
             { id: 3, name: "مجموعة أستك مقاومة ومرونة (5 مستويات)", category: "bands", price: 420, oldPrice: 500, badge: "عرض خاص", image: "https://images.unsplash.com/photo-1598289431512-b97b0917affc?auto=format&fit=crop&w=700&q=80", description: "مثالية لتمارين الإطالة والمرونة وتقوية العضلات للاعبي الجمباز." },
@@ -460,6 +460,19 @@
             { id: 6, name: "حقيبة تدريب جمباز مقاومة للماء", category: "apparel", price: 680, oldPrice: 800, badge: "كمية محدودة", image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=80", description: "سعة كبيرة وجيوب مخصصة للملابس والبودرة وزجاجة المياه." }
         ];
 
+        function loadProducts() {
+            try {
+                const raw = localStorage.getItem('gym_products_db');
+                if (!raw) return [...DEFAULT_PRODUCTS];
+                const parsed = JSON.parse(raw);
+                return Array.isArray(parsed) ? parsed : [...DEFAULT_PRODUCTS];
+            } catch (_) {
+                return [...DEFAULT_PRODUCTS];
+            }
+        }
+
+        let PRODUCTS = loadProducts();
+        let activeFilter = 'all';
         let cart = JSON.parse(localStorage.getItem('gym_cart') || '[]');
         let selectedPayment = 'cod';
         let transferProofFile = null;
@@ -508,7 +521,8 @@
             document.body.removeChild(temp);
         }
 
-        function renderProducts(filter = 'all') {
+        function renderProducts(filter = activeFilter) {
+            activeFilter = filter;
             const grid = document.getElementById('products-grid');
             if (!grid) return;
             const list = filter === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.category === filter);
@@ -811,7 +825,6 @@
                     `*طريقة الدفع:* ${paymentLabel}` +
                     proofNote;
 
-                // تصفير السلة بعد تأكيد الطلب مع الاحتفاظ بنسخة من صورة التحويل للإرسال
                 const proofToSend = transferProofFile;
                 clearCartAfterOrder();
 
@@ -884,7 +897,7 @@
             if (!result) return;
 
             const log = JSON.parse(localStorage.getItem('gym_orders_log') || '{}');
-            const order = ORDERS_DB[orderId] || log[orderId];
+            const order = log[orderId] || ORDERS_DB[orderId];
             currentTrackedOrderId = orderId;
             resId.textContent = `#${orderId}`;
 
@@ -917,6 +930,16 @@
             const text = id ? `مرحباً، أريد معرفة حالة وموعد وصول طلبي رقم: #${id}` : `مرحباً، أريد الاستفسار عن حالة طلبي وموعد وصوله من ${STORE_CONFIG.name}.`;
             window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`, '_blank');
         }
+
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'gym_products_db') {
+                PRODUCTS = loadProducts();
+                renderProducts(activeFilter);
+            }
+            if (e.key === 'gym_orders_log' && currentTrackedOrderId) {
+                showTrackingResult(currentTrackedOrderId);
+            }
+        });
 
         document.addEventListener('DOMContentLoaded', () => {
             renderProducts('all');
