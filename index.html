@@ -6,10 +6,10 @@
     <title>متجر أبطال الجمباز | GYMNASTICS PRO - أدوات ومستلزمات الجمباز الاحترافية</title>
 
     <!-- أيقونات صلبة بدون شفافية لتفادي المربع الأبيض في Safari وChrome -->
-    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=3">
-    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=3">
-    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./apple-touch-icon.png?v=3">
-    <link rel="manifest" href="./site.webmanifest?v=3">
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=4">
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=4">
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./apple-touch-icon.png?v=4">
+    <link rel="manifest" href="./site.webmanifest?v=4">
     <meta name="theme-color" content="#10b981">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -811,16 +811,17 @@
                     `*طريقة الدفع:* ${paymentLabel}` +
                     proofNote;
 
-                // تصفير السلة بعد تأكيد الطلب
+                // تصفير السلة بعد تأكيد الطلب مع الاحتفاظ بنسخة من صورة التحويل للإرسال
+                const proofToSend = transferProofFile;
                 clearCartAfterOrder();
 
-                const canShareImage = needsProof && transferProofFile && navigator.share && (!navigator.canShare || navigator.canShare({ files: [transferProofFile] }));
+                const canShareImage = needsProof && proofToSend && navigator.share && (!navigator.canShare || navigator.canShare({ files: [proofToSend] }));
                 if (canShareImage) {
                     try {
                         await navigator.share({
                             title: `طلب جديد #${orderId}`,
                             text: message,
-                            files: [transferProofFile]
+                            files: [proofToSend]
                         });
                         showToast(`تم تأكيد الطلب #${orderId} وتفريغ السلة`);
                         return;
