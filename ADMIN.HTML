@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم | متجر أبطال الجمباز</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { cairo: ['Cairo', 'sans-serif'] },
+                    colors: { obsidian: '#09090b', surface: '#111115', emeraldGlow: '#10b981' }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Cairo', system-ui, sans-serif; background-color: #09090b; color: #f4f4f5; }
+        .glass-card { background: rgba(24, 24, 27, 0.7); backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.08); }
+    </style>
+</head>
+<body class="min-h-screen antialiased">
+
+    <!-- شاشة تسجيل الدخول -->
+    <div id="login-screen" class="min-h-screen flex items-center justify-center p-4">
+        <div class="glass-card rounded-3xl p-8 w-full max-w-md space-y-6 shadow-2xl">
+            <div class="text-center space-y-2">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center text-zinc-950">
+                    <i data-lucide="shield-check" class="w-8 h-8"></i>
+                </div>
+                <h1 class="text-2xl font-black text-white">لوحة التحكم</h1>
+                <p class="text-xs text-zinc-400">متجر أبطال الجمباز — أدخل كلمة المرور للمتابعة</p>
+            </div>
+            <form onsubmit="handleLogin(event)" class="space-y-4">
+                <input type="password" id="admin-pass-input" placeholder="كلمة المرور (الافتراضية: 1234)" class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-white/10 focus:border-emerald-500 focus:outline-none text-sm text-white text-center">
+                <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-black text-sm transition-all">دخول للوحة التحكم</button>
+                <p id="login-error" class="text-xs text-red-400 text-center hidden">كلمة المرور غير صحيحة</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- واجهة الداش بورد -->
+    <div id="dashboard-app" class="hidden max-w-7xl mx-auto p-4 sm:p-8 space-y-8">
+        <!-- الهيدر -->
+        <header class="flex flex-wrap items-center justify-between gap-4 glass-card p-5 rounded-3xl">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-emerald-500 text-zinc-950 flex items-center justify-center font-black">
+                    <i data-lucide="layout-dashboard" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-black text-white">لوحة تحكم متجر أبطال الجمباز</h1>
+                    <p class="text-xs text-emerald-400">التعديلات تُحفظ تلقائياً وتظهر في المتجر فوراً</p>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+                <a href="./index.html" target="_blank" class="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold flex items-center gap-1.5">
+                    <i data-lucide="external-link" class="w-4 h-4"></i> معاينة المتجر
+                </a>
+                <button onclick="openExportModal()" class="px-4 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-xs font-bold flex items-center gap-1.5">
+                    <i data-lucide="code" class="w-4 h-4"></i> تصدير الكود للرفع
+                </button>
+                <button onclick="logout()" class="px-4 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-400 text-xs font-bold">خروج</button>
+            </div>
+        </header>
+
+        <!-- إحصائيات سريعة -->
+        <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="glass-card p-5 rounded-2xl flex items-center justify-between">
+                <div>
+                    <span class="text-xs text-zinc-400">عدد المنتجات</span>
+                    <h3 id="stat-products-count" class="text-2xl font-black text-white mt-1">0</h3>
+                </div>
+                <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center"><i data-lucide="package" class="w-5 h-5"></i></div>
+            </div>
+            <div class="glass-card p-5 rounded-2xl flex items-center justify-between">
+                <div>
+                    <span class="text-xs text-zinc-400">الطلبات المسجلة</span>
+                    <h3 id="stat-orders-count" class="text-2xl font-black text-white mt-1">0</h3>
+                </div>
+                <div class="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center"><i data-lucide="shopping-bag" class="w-5 h-5"></i></div>
+            </div>
+            <div class="glass-card p-5 rounded-2xl flex items-center justify-between">
+                <div>
+                    <span class="text-xs text-zinc-400">متوسط الأسعار</span>
+                    <h3 id="stat-avg-price" class="text-2xl font-black text-emerald-400 mt-1">0 ج.م</h3>
+                </div>
+                <div class="w-11 h-11 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center"><i data-lucide="tag" class="w-5 h-5"></i></div>
+            </div>
+        </section>
+
+        <!-- التبويبات -->
+        <div class="flex gap-2">
+            <button onclick="switchTab('products')" id="tab-products" class="px-5 py-2.5 rounded-xl bg-emerald-500 text-zinc-950 font-black text-sm">إدارة المنتجات والصور</button>
+            <button onclick="switchTab('orders')" id="tab-orders" class="px-5 py-2.5 rounded-xl glass-card text-zinc-300 font-bold text-sm">إدارة الطلبات والتتبع</button>
+        </div>
+
+        <!-- قسم إدارة المنتجات -->
+        <section id="section-products" class="space-y-6">
+            <!-- نموذج إضافة / تعديل منتج -->
+            <form id="product-form" onsubmit="saveProduct(event)" class="glass-card p-6 rounded-3xl space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 id="form-title" class="text-lg font-black text-white">إضافة منتج جديد</h2>
+                    <button type="button" id="cancel-edit-btn" onclick="resetForm()" class="hidden text-xs text-zinc-400 hover:text-white">إلغاء التعديل</button>
+                </div>
+                <input type="hidden" id="edit-product-id">
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs text-zinc-400 mb-1">اسم المنتج *</label>
+                        <input type="text" id="p-name" required placeholder="مثال: بودرة ماغنيسيوم نقية" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-white/10 focus:border-emerald-500 focus:outline-none text-sm text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-zinc-400 mb-1">التصنيف</label>
+                        <select id="p-category" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-white/10 focus:border-emerald-500 focus:outline-none text-sm text-white">
+                            <option value="chalk">بودرة وماغنيسيوم</option>
+                            <option value="grips">جوانتيات وحماية</option>
+                            <option value="bands">أستك ومقاومة</option>
+                            <option value="apparel">ملابس وإكسسوارات</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-zinc-400 mb-1">الشارة (اختياري)</label>
+                        <input type="text" id="p-badge" placeholder="الأكثر مبيعاً / جديد / عرض خاص" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-white/10 focus:border-emerald-500 focus:outline-none text-sm text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-zinc-400 mb-1">السعر الحالي (ج.م) *</label>
+                        <input type="number" id="p-price" required min="1" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-white/10 focus:border-emerald-500 focus:outline-none text-sm text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-zinc-400 mb-1">السعر قبل الخصم (اختياري)</label>
+                        <input type="number" id="p-old-price" min="0" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-white/10 focus:border-emerald-500 focus:outline-none text-sm text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-zinc-400 mb-1">رابط الصورة (أو ارفع من جهازك)</label>
+                        <input type="text" id="p-image-url" placeholder="https://..." dir="ltr" oninput="previewImageFromUrl(this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-white/10 focus:border-emerald-500 focus:outline-none text-sm text-white text-right">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs text-zinc-400 mb-1">وصف المنتج *</label>
+                    <textarea id="p-desc" rows="2" required placeholder="وصف مختصر وجذاب للمنتج..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-white/10 focus:border-emerald-500 focus:outline-none text-sm text-white resize-none"></textarea>
+                </div>
+
+                <!-- رفع صورة أو حذفها -->
+                <div class="flex flex-wrap items-center gap-4 p-4 rounded-2xl bg-zinc-900/70 border border-white/10">
+                    <div class="w-20 h-20 rounded-xl bg-zinc-950 border border-white/10 overflow-hidden flex items-center justify-center shrink-0">
+                        <img id="p-image-preview" src="" alt="" class="w-full h-full object-cover hidden">
+                        <i id="p-image-placeholder" data-lucide="image" class="w-6 h-6 text-zinc-600"></i>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-xs font-bold cursor-pointer">
+                            <i data-lucide="upload" class="w-4 h-4"></i>
+                            <span>رفع صورة من الجهاز</span>
+                            <input type="file" id="p-image-file" accept="image/*" class="hidden" onchange="handleImageUpload(event)">
+                        </label>
+                        <button type="button" onclick="clearProductImage()" class="px-3 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-400 text-xs font-bold mr-2">حذف الصورة</button>
+                        <p class="text-[11px] text-zinc-500">يتم ضغط الصورة تلقائياً لتعمل بسرعة في المتجر.</p>
+                    </div>
+                </div>
+
+                <button type="submit" class="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-black text-sm flex items-center gap-2">
+                    <i data-lucide="save" class="w-4 h-4"></i>
+                    <span id="save-btn-text">حفظ المنتج وتحديث المتجر</span>
+                </button>
+            </form>
+
+            <!-- جدول المنتجات -->
+            <div class="glass-card rounded-3xl overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right text-sm">
+                        <thead class="bg-zinc-900/90 text-zinc-400 text-xs">
+                            <tr>
+                                <th class="p-4">المنتج</th>
+                                <th class="p-4">التصنيف</th>
+                                <th class="p-4">السعر</th>
+                                <th class="p-4">قبل الخصم</th>
+                                <th class="p-4">إجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="products-table-body" class="divide-y divide-white/5"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم إدارة الطلبات -->
+        <section id="section-orders" class="hidden space-y-4">
+            <div class="glass-card rounded-3xl overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right text-sm">
+                        <thead class="bg-zinc-900/90 text-zinc-400 text-xs">
+                            <tr>
+                                <th class="p-4">رقم الطلب</th>
+                                <th class="p-4">العميل</th>
+                                <th class="p-4">المرحلة</th>
+                                <th class="p-4">الوقت المتبقي</th>
+                                <th class="p-4">ملاحظة الحالة</th>
+                                <th class="p-4">حفظ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orders-table-body" class="divide-y divide-white/5"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- نافذة تصدير كود المنتجات لـ GitHub -->
+    <div id="export-modal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="glass-card rounded-3xl p-6 max-w-2xl w-full space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-black text-white">تصدير قائمة المنتجات للرفع على GitHub</h3>
+                <button onclick="closeExportModal()" class="text-zinc-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <p class="text-xs text-zinc-400">انسخ الكود ده واستبدل به متغير <code class="text-emerald-400">DEFAULT_PRODUCTS</code> في ملف <code class="text-emerald-400">index.html</code> عشان التعديلات تظهر لكل الزباين.</p>
+            <textarea id="export-code-area" readonly rows="10" dir="ltr" class="w-full p-4 rounded-xl bg-zinc-950 border border-white/10 text-xs text-emerald-300 font-mono"></textarea>
+            <div class="flex justify-end gap-2">
+                <button onclick="copyExportCode()" class="px-5 py-2.5 rounded-xl bg-emerald-500 text-zinc-950 font-black text-xs">نسخ الكود</button>
+                <button onclick="closeExportModal()" class="px-5 py-2.5 rounded-xl bg-zinc-800 text-white font-bold text-xs">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden glass-card px-4 py-3 rounded-2xl border border-emerald-500/40 text-sm font-bold text-white shadow-2xl"></div>
+
+    <script>
+        const ADMIN_PASSWORD = "1234"; // غيّر كلمة المرور من هنا
+
+        const DEFAULT_PRODUCTS = [
+            { id: 1, name: "بودرة ماغنيسيوم نقية (بلوك 8 قطع)", category: "chalk", price: 380, oldPrice: 450, badge: "الأكثر مبيعاً", image: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=700&q=80", description: "ماغنيسيوم طبيعي 100% لثبات مثالي لليدين أثناء تمارين العقلة والحلق." },
+            { id: 2, name: "جوانتي جمباز جلد طبيعي احترافي", category: "grips", price: 520, oldPrice: 650, badge: "جديد", image: "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=700&q=80", description: "حماية فائقة لراحة اليد والمعصم من الاحتكاك والتمزق أثناء التمرين." },
+            { id: 3, name: "مجموعة أستك مقاومة ومرونة (5 مستويات)", category: "bands", price: 420, oldPrice: 500, badge: "عرض خاص", image: "https://images.unsplash.com/photo-1598289431512-b97b0917affc?auto=format&fit=crop&w=700&q=80", description: "مثالية لتمارين الإطالة والمرونة وتقوية العضلات للاعبي الجمباز." },
+            { id: 4, name: "كرة ماغنيسيوم قابلة لإعادة التعبئة", category: "chalk", price: 160, oldPrice: 200, badge: "", image: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=700&q=80", description: "تقلل الفوضى وتوزع البودرة بالتساوي داخل حقيبة التمرين." },
+            { id: 5, name: "مشد معصم طبي داعم للجمباز", category: "grips", price: 240, oldPrice: 300, badge: "مميز", image: "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=700&q=80", description: "دعم قوي لمفصل الرسغ لتقليل الإجهاد أثناء حركات الارتكاز والهبوط." },
+            { id: 6, name: "حقيبة تدريب جمباز مقاومة للماء", category: "apparel", price: 680, oldPrice: 800, badge: "كمية محدودة", image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=80", description: "سعة كبيرة وجيوب مخصصة للملابس والبودرة وزجاجة المياه." }
+        ];
+
+        const CATEGORY_LABELS = { chalk: "بودرة وماغنيسيوم", grips: "جوانتيات وحماية", bands: "أستك ومقاومة", apparel: "ملابس وإكسسوارات" };
+        let products = JSON.parse(localStorage.getItem('gym_products_db') || 'null') || [...DEFAULT_PRODUCTS];
+        let ordersLog = JSON.parse(localStorage.getItem('gym_orders_log') || '{}');
+        let currentImageData = "";
+
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.remove('hidden');
+            setTimeout(() => el.classList.add('hidden'), 3000);
+        }
+
+        function refreshIcons() {
+            if (window.lucide) window.lucide.createIcons();
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const val = document.getElementById('admin-pass-input').value;
+            if (val === ADMIN_PASSWORD) {
+                sessionStorage.setItem('gym_admin_auth', '1');
+                document.getElementById('login-screen').classList.add('hidden');
+                document.getElementById('dashboard-app').classList.remove('hidden');
+                renderAll();
+            } else {
+                document.getElementById('login-error').classList.remove('hidden');
+            }
+        }
+
+        function logout() {
+            sessionStorage.removeItem('gym_admin_auth');
+            location.reload();
+        }
+
+        function switchTab(tab) {
+            document.getElementById('section-products').classList.toggle('hidden', tab !== 'products');
+            document.getElementById('section-orders').classList.toggle('hidden', tab !== 'orders');
+            document.getElementById('tab-products').className = tab === 'products' ? 'px-5 py-2.5 rounded-xl bg-emerald-500 text-zinc-950 font-black text-sm' : 'px-5 py-2.5 rounded-xl glass-card text-zinc-300 font-bold text-sm';
+            document.getElementById('tab-orders').className = tab === 'orders' ? 'px-5 py-2.5 rounded-xl bg-emerald-500 text-zinc-950 font-black text-sm' : 'px-5 py-2.5 rounded-xl glass-card text-zinc-300 font-bold text-sm';
+        }
+
+        function previewImageFromUrl(url) {
+            currentImageData = url.trim();
+            updateImagePreviewUI(currentImageData);
+        }
+
+        function updateImagePreviewUI(src) {
+            const img = document.getElementById('p-image-preview');
+            const ph = document.getElementById('p-image-placeholder');
+            if (src) {
+                img.src = src;
+                img.classList.remove('hidden');
+                ph.classList.add('hidden');
+            } else {
+                img.src = '';
+                img.classList.add('hidden');
+                ph.classList.remove('hidden');
+            }
+        }
+
+        function clearProductImage() {
+            currentImageData = "";
+            document.getElementById('p-image-url').value = "";
+            document.getElementById('p-image-file').value = "";
+            updateImagePreviewUI("");
+            showToast("تم حذف صورة المنتج");
+        }
+
+        function handleImageUpload(e) {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    const maxDim = 800;
+                    const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+                    canvas.width = Math.round(img.width * scale);
+                    canvas.height = Math.round(img.height * scale);
+                    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                    currentImageData = canvas.toDataURL('image/jpeg', 0.78);
+                    document.getElementById('p-image-url').value = "";
+                    updateImagePreviewUI(currentImageData);
+                    showToast("تم تحميل وضغط الصورة بنجاح");
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function saveProductsToStorage() {
+            localStorage.setItem('gym_products_db', JSON.stringify(products));
+            renderAll();
+        }
+
+        function saveProduct(e) {
+            e.preventDefault();
+            const editId = document.getElementById('edit-product-id').value;
+            const item = {
+                id: editId ? Number(editId) : Date.now(),
+                name: document.getElementById('p-name').value.trim(),
+                category: document.getElementById('p-category').value,
+                badge: document.getElementById('p-badge').value.trim(),
+                price: Number(document.getElementById('p-price').value),
+                oldPrice: Number(document.getElementById('p-old-price').value) || 0,
+                image: currentImageData || "https://placehold.co/600x450/18181b/10b981?text=Gymnastics+Pro",
+                description: document.getElementById('p-desc').value.trim()
+            };
+
+            if (editId) {
+                const idx = products.findIndex(p => p.id === Number(editId));
+                if (idx !== -1) products[idx] = item;
+                showToast("تم تعديل المنتج بنجاح");
+            } else {
+                products.unshift(item);
+                showToast("تمت إضافة المنتج الجديد للمتجر");
+            }
+            resetForm();
+            saveProductsToStorage();
+        }
+
+        function editProduct(id) {
+            const p = products.find(x => x.id === id);
+            if (!p) return;
+            document.getElementById('edit-product-id').value = p.id;
+            document.getElementById('p-name').value = p.name;
+            document.getElementById('p-category').value = p.category;
+            document.getElementById('p-badge').value = p.badge || "";
+            document.getElementById('p-price').value = p.price;
+            document.getElementById('p-old-price').value = p.oldPrice || "";
+            document.getElementById('p-desc').value = p.description;
+            currentImageData = p.image || "";
+            document.getElementById('p-image-url').value = currentImageData.startsWith('data:') ? '' : currentImageData;
+            updateImagePreviewUI(currentImageData);
+            document.getElementById('form-title').textContent = `تعديل: ${p.name}`;
+            document.getElementById('save-btn-text').textContent = "حفظ التعديلات";
+            document.getElementById('cancel-edit-btn').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function deleteProduct(id) {
+            if (!confirm("هل أنت متأكد من حذف هذا المنتج؟")) return;
+            products = products.filter(p => p.id !== id);
+            saveProductsToStorage();
+            showToast("تم حذف المنتج");
+        }
+
+        function resetForm() {
+            document.getElementById('product-form').reset();
+            document.getElementById('edit-product-id').value = "";
+            document.getElementById('form-title').textContent = "إضافة منتج جديد";
+            document.getElementById('save-btn-text').textContent = "حفظ المنتج وتحديث المتجر";
+            document.getElementById('cancel-edit-btn').classList.add('hidden');
+            currentImageData = "";
+            updateImagePreviewUI("");
+        }
+
+        function updateOrder(orderId) {
+            const step = Number(document.getElementById(`step-${orderId}`).value);
+            const eta = document.getElementById(`eta-${orderId}`).value;
+            const note = document.getElementById(`note-${orderId}`).value;
+            ordersLog[orderId] = { ...ordersLog[orderId], step, eta, note };
+            localStorage.setItem('gym_orders_log', JSON.stringify(ordersLog));
+            showToast(`تم تحديث الطلب #${orderId}`);
+        }
+
+        function renderAll() {
+            // إحصائيات
+            document.getElementById('stat-products-count').textContent = products.length;
+            const orderKeys = Object.keys(ordersLog);
+            document.getElementById('stat-orders-count').textContent = orderKeys.length;
+            const avg = products.length ? Math.round(products.reduce((s, p) => s + p.price, 0) / products.length) : 0;
+            document.getElementById('stat-avg-price').textContent = `${avg.toLocaleString('en-US')} ج.م`;
+
+            // جدول المنتجات
+            const tbody = document.getElementById('products-table-body');
+            tbody.innerHTML = products.map(p => `
+                <tr class="hover:bg-white/5 transition-colors">
+                    <td class="p-4 flex items-center gap-3">
+                        <img src="${p.image}" class="w-12 h-12 rounded-xl object-cover bg-zinc-900 shrink-0" onerror="this.src='https://placehold.co/100x100/18181b/10b981?text=Pro'">
+                        <div>
+                            <div class="font-bold text-white">${p.name}</div>
+                            ${p.badge ? `<span class="text-[10px] text-emerald-400">${p.badge}</span>` : ''}
+                        </div>
+                    </td>
+                    <td class="p-4 text-zinc-300 text-xs">${CATEGORY_LABELS[p.category] || p.category}</td>
+                    <td class="p-4 font-black text-emerald-400">${p.price} ج.م</td>
+                    <td class="p-4 text-zinc-500 line-through text-xs">${p.oldPrice ? p.oldPrice + ' ج.م' : '-'}</td>
+                    <td class="p-4">
+                        <div class="flex items-center gap-2">
+                            <button onclick="editProduct(${p.id})" class="px-3 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-bold hover:bg-amber-500/30">تعديل</button>
+                            <button onclick="deleteProduct(${p.id})" class="px-3 py-1.5 rounded-lg bg-red-500/20 text-red-400 text-xs font-bold hover:bg-red-500/30">حذف</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+
+            // جدول الطلبات
+            const otbody = document.getElementById('orders-table-body');
+            if (orderKeys.length === 0) {
+                otbody.innerHTML = `<tr><td colspan="6" class="p-8 text-center text-zinc-500 text-xs">لا توجد طلبات مسجلة محلياً حتى الآن</td></tr>`;
+            } else {
+                otbody.innerHTML = orderKeys.map(id => {
+                    const o = ordersLog[id];
+                    return `
+                        <tr>
+                            <td class="p-4 font-black text-emerald-400" dir="ltr">#${id}</td>
+                            <td class="p-4 text-white text-xs">${o.customer || '-'}</td>
+                            <td class="p-4">
+                                <select id="step-${id}" class="bg-zinc-900 border border-white/10 rounded-lg px-2 py-1 text-xs text-white">
+                                    <option value="1" ${o.step==1?'selected':''}>1 - تم الاستلام</option>
+                                    <option value="2" ${o.step==2?'selected':''}>2 - جاري التجهيز</option>
+                                    <option value="3" ${o.step==3?'selected':''}>3 - في الطريق</option>
+                                    <option value="4" ${o.step==4?'selected':''}>4 - تم التسليم</option>
+                                </select>
+                            </td>
+                            <td class="p-4"><input id="eta-${id}" value="${o.eta || ''}" class="bg-zinc-900 border border-white/10 rounded-lg px-2 py-1 text-xs text-white w-32"></td>
+                            <td class="p-4"><input id="note-${id}" value="${o.note || ''}" class="bg-zinc-900 border border-white/10 rounded-lg px-2 py-1 text-xs text-white w-48"></td>
+                            <td class="p-4"><button onclick="updateOrder('${id}')" class="px-3 py-1.5 rounded-lg bg-emerald-500 text-zinc-950 font-bold text-xs">حفظ</button></td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+            refreshIcons();
+        }
+
+        function openExportModal() {
+            const code = `const DEFAULT_PRODUCTS = ${JSON.stringify(products, null, 4)};`;
+            document.getElementById('export-code-area').value = code;
+            const m = document.getElementById('export-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeExportModal() {
+            const m = document.getElementById('export-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function copyExportCode() {
+            const area = document.getElementById('export-code-area');
+            area.select();
+            document.execCommand('copy');
+            showToast("تم نسخ كود المنتجات بنجاح!");
+        }
+
+        if (sessionStorage.getItem('gym_admin_auth') === '1') {
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('dashboard-app').classList.remove('hidden');
+            renderAll();
+        } else {
+            refreshIcons();
+        }
+    </script>
+</body>
+</html>
