@@ -394,7 +394,7 @@
                                 <span id="transfer-proof-filename" class="truncate">تم إرفاق الصورة بنجاح</span>
                             </div>
                             <p class="text-[10px] text-amber-300/90 leading-relaxed">
-                                * يرجى إرسال هذه الصورة داخل محادثة واتساب مباشرة بعد فتح رسالة الطلب لتأكيد الدفع فوراً.
+                                * عند الضغط على زر التأكيد من الموبايل، سيتم فتح المشاركة لإرسال الصورة والرسيت معاً إلى واتساب (أو إرفاقها مباشرة في المحادثة على الكمبيوتر).
                             </p>
                         </div>
                     </div>
@@ -439,7 +439,7 @@
             whatsappNumber: "201061959392",
             displayPhone: "+20 106 195 9392",
             email: "bedoakll19@gmail.com",
-            instapayAddress: "bedoakll",
+            instapayAddress: "bedoakll@instapay",
             vodafoneCashNumber: "01061959392",
             currency: "ج.م"
         };
@@ -543,10 +543,20 @@
             toastTimer = setTimeout(() => {
                 toast.classList.remove('toast-enter');
                 toast.classList.add('toast-exit');
-            }, 3000);
+            }, 3500);
         }
 
         function copyText(text, label) {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast(`تم نسخ ${label} بنجاح`);
+                }).catch(() => fallbackCopy(text, label));
+            } else {
+                fallbackCopy(text, label);
+            }
+        }
+
+        function fallbackCopy(text, label) {
             const temp = document.createElement('textarea');
             temp.value = text;
             document.body.appendChild(temp);
@@ -768,7 +778,7 @@
             return `GYM-${num}`;
         }
 
-        function checkoutViaWhatsApp() {
+        async function checkoutViaWhatsApp() {
             if (cart.length === 0) {
                 showToast('السلة فارغة!');
                 return;
@@ -784,7 +794,8 @@
                 return;
             }
 
-            if ((selectedPayment === 'instapay' || selectedPayment === 'vodafone') && !transferProofFile) {
+            const needsProof = selectedPayment === 'instapay' || selectedPayment === 'vodafone';
+            if (needsProof && !transferProofFile) {
                 showToast('من فضلك أرفق صورة التحويل (سكرين شوت) أولاً');
                 document.getElementById('transfer-proof-section')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 return;
@@ -812,8 +823,8 @@
             updateLastOrderHint();
 
             const itemsText = cart.map((item, idx) => `${idx + 1}) ${item.name} × ${item.qty} = ${formatPrice(item.price * item.qty)}`).join('\n');
-            const proofNote = (selectedPayment === 'instapay' || selectedPayment === 'vodafone') && transferProofFile
-                ? `\n*إيصال التحويل:* مرفق (${transferProofFile.name}) — سأرسله في هذه المحادثة الآن`
+            const proofNote = needsProof && transferProofFile
+                ? `\n*إيصال التحويل:* مرفق (${transferProofFile.name})`
                 : '';
 
             const message =
@@ -834,9 +845,31 @@
                 `*طريقة الدفع:* ${paymentLabel}` +
                 proofNote;
 
+            // إذا كان هناك صورة تحويل والمتصفح يدعم مشاركة الملفات (الموبايل غالباً)
+            if (needsProof && transferProofFile && navigator.canShare && navigator.canShare({ files: [transferProofFile] })) {
+                try {
+                    await navigator.share({
+                        title: `طلب جديد #${orderId}`,
+                        text: message,
+                        files: [transferProofFile]
+                    });
+                    showToast(`تم تجهيز الطلب والصورة #${orderId} — اختر واتساب لإرسالهما`);
+                    return;
+                } catch (err) {
+                    if (err && err.name === 'AbortError') {
+                        return; // ألغى المستخدم المشاركة
+                    }
+                    // استكمال بالطريقة التقليدية في حال فشل المشاركة
+                }
+            }
+
             const url = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
-            window.open(url, '_blank');
-            showToast(`تم تجهيز رسيت الطلب رقم #${orderId}`);
+            window.location.href = url;
+            if (needsProof && transferProofFile) {
+                showToast('تم فتح واتساب — من فضلك أرفق صورة التحويل داخل المحادثة');
+            } else {
+                showToast(`تم تجهيز رسيت الطلب رقم #${orderId}`);
+            }
         }
 
         function openGeneralWhatsApp(e) {
