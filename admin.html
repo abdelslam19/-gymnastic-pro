@@ -56,13 +56,15 @@
                     <h1 class="text-2xl font-black text-white">متجر أبطال الجمباز</h1>
                     <p class="text-[11px] font-bold tracking-widest text-emerald-400 uppercase mt-0.5">AI COMMAND CENTER</p>
                 </div>
-                <p class="text-xs text-zinc-400">أدخل كلمة المرور لفتح لوحة التحكم الذكية</p>
+                <p class="text-xs text-zinc-400">سجّل دخولك بحساب الأدمن لفتح لوحة التحكم الذكية</p>
             </div>
             <form id="login-form" class="space-y-4">
+                <label for="admin-email-input" class="sr-only">البريد الإلكتروني</label>
+                <input type="email" id="admin-email-input" required placeholder="البريد الإلكتروني للأدمن" dir="ltr" class="w-full px-4 py-3.5 rounded-xl bg-zinc-900 border border-white/10 focus:border-emerald-500 focus:outline-none text-sm font-bold text-white text-center">
                 <label for="admin-pass-input" class="sr-only">كلمة المرور</label>
-                <input type="password" id="admin-pass-input" placeholder="كلمة المرور (الافتراضية: 1234)" class="w-full px-4 py-3.5 rounded-xl bg-zinc-900 border border-white/10 focus:border-emerald-500 focus:outline-none text-sm font-bold text-white text-center">
-                <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-l from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-zinc-950 font-black text-sm shadow-lg shadow-emerald-500/20 transition-all">دخول للنظام الذكي</button>
-                <p id="login-error" class="text-xs text-red-400 text-center font-bold hidden">كلمة المرور غير صحيحة</p>
+                <input type="password" id="admin-pass-input" required placeholder="كلمة المرور" class="w-full px-4 py-3.5 rounded-xl bg-zinc-900 border border-white/10 focus:border-emerald-500 focus:outline-none text-sm font-bold text-white text-center">
+                <button id="login-submit-btn" type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-l from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-zinc-950 font-black text-sm shadow-lg shadow-emerald-500/20 transition-all disabled:opacity-60">دخول للنظام الذكي</button>
+                <p id="login-error" class="text-xs text-red-400 text-center font-bold hidden">بيانات الدخول غير صحيحة</p>
             </form>
         </div>
     </div>
@@ -257,7 +259,7 @@
                             </label>
                             <button type="button" id="clear-image-btn" class="px-3 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-400 text-xs font-bold transition-all">حذف الصورة</button>
                         </div>
-                        <p class="text-[11px] text-zinc-500">تُضغط الصورة وتُحفظ محلياً في المتصفح الحالي.</p>
+                        <p class="text-[11px] text-zinc-500">تُضغط الصورة؛ يُفضّل استخدام رابط صورة خارجي لمزامنة أسرع.</p>
                     </div>
                 </div>
 
@@ -318,19 +320,30 @@
 
     <div id="toast" class="fixed bottom-6 right-6 z-50 hidden glass-card px-4 py-3 rounded-2xl border border-emerald-500/40 text-sm font-bold text-white shadow-2xl"></div>
 
-    <script>
-        const ADMIN_PASSWORD = "1234";
+    <script type="module">
+        import {
+            supabase,
+            DEFAULT_PRODUCTS as DB_DEFAULT_PRODUCTS,
+            fetchProducts,
+            upsertProduct,
+            removeProduct,
+            fetchOrders,
+            updateOrderStatus
+        } from './store-db.js';
+
         const STORE_URL = "https://gymnastic-pro.pages.dev/";
         const FALLBACK_IMG = "https://placehold.co/600x450/18181b/10b981?text=Gymnastics+Pro";
 
-        const DEFAULT_PRODUCTS = [
-            { id: 1, name: "بودرة ماغنيسيوم نقية (بلوك 8 قطع)", category: "chalk", price: 380, oldPrice: 450, badge: "الأكثر مبيعاً", stock: 25, sold: 9, image: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=700&q=80", description: "ماغنيسيوم طبيعي 100% لثبات مثالي لليدين أثناء تمارين العقلة والحلق." },
-            { id: 2, name: "جوانتي جمباز جلد طبيعي احترافي", category: "grips", price: 520, oldPrice: 650, badge: "جديد", stock: 15, sold: 4, image: "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=700&q=80", description: "حماية فائقة لراحة اليد والمعصم من الاحتكاك والتمزق أثناء التمرين." },
-            { id: 3, name: "مجموعة أستك مقاومة ومرونة (5 مستويات)", category: "bands", price: 420, oldPrice: 500, badge: "عرض خاص", stock: 20, sold: 6, image: "https://images.unsplash.com/photo-1598289431512-b97b0917affc?auto=format&fit=crop&w=700&q=80", description: "مثالية لتمارين الإطالة والمرونة وتقوية العضلات للاعبي الجمباز." },
-            { id: 4, name: "كرة ماغنيسيوم قابلة لإعادة التعبئة", category: "chalk", price: 160, oldPrice: 200, badge: "", stock: 18, sold: 5, image: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=700&q=80", description: "تقلل الفوضى وتوزع البودرة بالتساوي داخل حقيبة التمرين." },
-            { id: 5, name: "مشد معصم طبي داعم للجمباز", category: "grips", price: 240, oldPrice: 300, badge: "مميز", stock: 12, sold: 9, image: "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=700&q=80", description: "دعم قوي لمفصل الرسغ لتقليل الإجهاد أثناء حركات الارتكاز والهبوط." },
-            { id: 6, name: "حقيبة تدريب جمباز مقاومة للماء", category: "apparel", price: 680, oldPrice: 800, badge: "كمية محدودة", stock: 8, sold: 6, image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=80", description: "سعة كبيرة وجيوب مخصصة للملابس والبودرة وزجاجة المياه." }
-        ];
+        const FALLBACK_PRODUCTS = Array.isArray(DB_DEFAULT_PRODUCTS) && DB_DEFAULT_PRODUCTS.length
+            ? DB_DEFAULT_PRODUCTS
+            : [
+                { id: 1, name: "بودرة ماغنيسيوم نقية (بلوك 8 قطع)", category: "chalk", price: 380, oldPrice: 450, badge: "الأكثر مبيعاً", stock: 25, sold: 9, image: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=700&q=80", description: "ماغنيسيوم طبيعي 100% لثبات مثالي لليدين أثناء تمارين العقلة والحلق." },
+                { id: 2, name: "جوانتي جمباز جلد طبيعي احترافي", category: "grips", price: 520, oldPrice: 650, badge: "جديد", stock: 15, sold: 4, image: "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=700&q=80", description: "حماية فائقة لراحة اليد والمعصم من الاحتكاك والتمزق أثناء التمرين." },
+                { id: 3, name: "مجموعة أستك مقاومة ومرونة (5 مستويات)", category: "bands", price: 420, oldPrice: 500, badge: "عرض خاص", stock: 20, sold: 6, image: "https://images.unsplash.com/photo-1598289431512-b97b0917affc?auto=format&fit=crop&w=700&q=80", description: "مثالية لتمارين الإطالة والمرونة وتقوية العضلات للاعبي الجمباز." },
+                { id: 4, name: "كرة ماغنيسيوم قابلة لإعادة التعبئة", category: "chalk", price: 160, oldPrice: 200, badge: "", stock: 18, sold: 5, image: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=700&q=80", description: "تقلل الفوضى وتوزع البودرة بالتساوي داخل حقيبة التمرين." },
+                { id: 5, name: "مشد معصم طبي داعم للجمباز", category: "grips", price: 240, oldPrice: 300, badge: "مميز", stock: 12, sold: 9, image: "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=700&q=80", description: "دعم قوي لمفصل الرسغ لتقليل الإجهاد أثناء حركات الارتكاز والهبوط." },
+                { id: 6, name: "حقيبة تدريب جمباز مقاومة للماء", category: "apparel", price: 680, oldPrice: 800, badge: "كمية محدودة", stock: 8, sold: 6, image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=80", description: "سعة كبيرة وجيوب مخصصة للملابس والبودرة وزجاجة المياه." }
+            ];
 
         const CATEGORY_LABELS = { chalk: "بودرة وماغنيسيوم", grips: "جوانتيات وحماية", bands: "أستك ومقاومة", apparel: "ملابس وإكسسوارات" };
 
@@ -357,18 +370,18 @@
             });
         }
 
-        function safeLoadProducts() {
+        function safeLoadLocalProducts() {
             try {
                 const raw = localStorage.getItem('gym_products_db');
-                if (!raw) return normalizeProducts(DEFAULT_PRODUCTS);
+                if (!raw) return normalizeProducts(FALLBACK_PRODUCTS);
                 const parsed = JSON.parse(raw);
-                return Array.isArray(parsed) ? normalizeProducts(parsed) : normalizeProducts(DEFAULT_PRODUCTS);
+                return Array.isArray(parsed) && parsed.length ? normalizeProducts(parsed) : normalizeProducts(FALLBACK_PRODUCTS);
             } catch (_) {
-                return normalizeProducts(DEFAULT_PRODUCTS);
+                return normalizeProducts(FALLBACK_PRODUCTS);
             }
         }
 
-        function safeLoadOrders() {
+        function safeLoadLocalOrders() {
             try {
                 const parsed = JSON.parse(localStorage.getItem('gym_orders_log') || '{}');
                 return parsed && typeof parsed === 'object' ? parsed : {};
@@ -377,8 +390,8 @@
             }
         }
 
-        let products = safeLoadProducts();
-        let ordersLog = safeLoadOrders();
+        let products = safeLoadLocalProducts();
+        let ordersLog = safeLoadLocalOrders();
         let currentImageData = "";
         let stockBarChart = null;
         let categoryPieChart = null;
@@ -411,23 +424,71 @@
             if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
         }
 
-        function handleLogin(e) {
+        function showDashboardUI() {
+            document.getElementById('login-error').classList.add('hidden');
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('dashboard-app').classList.remove('hidden');
+            configureStoreLink();
+        }
+
+        function showLoginUI() {
+            document.getElementById('dashboard-app').classList.add('hidden');
+            document.getElementById('login-screen').classList.remove('hidden');
+            refreshIcons();
+        }
+
+        async function loadDashboardData() {
+            try {
+                const cloudProducts = await fetchProducts();
+                products = cloudProducts.length > 0 ? normalizeProducts(cloudProducts) : normalizeProducts(FALLBACK_PRODUCTS);
+                try { localStorage.setItem('gym_products_db', JSON.stringify(products)); } catch (_) {}
+            } catch (_) {
+                products = safeLoadLocalProducts();
+            }
+
+            try {
+                const cloudOrders = await fetchOrders();
+                const mapped = {};
+                for (const row of cloudOrders) {
+                    mapped[row.order_id] = {
+                        customer: row.customer || '-',
+                        step: Number(row.step) || 1,
+                        eta: row.eta || '',
+                        note: row.note || ''
+                    };
+                }
+                ordersLog = mapped;
+                try { localStorage.setItem('gym_orders_log', JSON.stringify(ordersLog)); } catch (_) {}
+            } catch (_) {
+                ordersLog = safeLoadLocalOrders();
+            }
+
+            renderAll();
+        }
+
+        async function handleLogin(e) {
             e.preventDefault();
-            if (document.getElementById('admin-pass-input').value === ADMIN_PASSWORD) {
-                sessionStorage.setItem('gym_admin_auth', '1');
-                document.getElementById('login-error').classList.add('hidden');
-                document.getElementById('login-screen').classList.add('hidden');
-                document.getElementById('dashboard-app').classList.remove('hidden');
-                configureStoreLink();
-                renderAll();
-            } else {
-                document.getElementById('login-error').classList.remove('hidden');
+            const email = document.getElementById('admin-email-input').value.trim();
+            const password = document.getElementById('admin-pass-input').value;
+            const btn = document.getElementById('login-submit-btn');
+            btn.disabled = true;
+            try {
+                const { error } = await supabase.auth.signInWithPassword({ email, password });
+                if (error) {
+                    document.getElementById('login-error').textContent = error.message || 'بيانات الدخول غير صحيحة';
+                    document.getElementById('login-error').classList.remove('hidden');
+                    return;
+                }
+                showDashboardUI();
+                await loadDashboardData();
+            } finally {
+                btn.disabled = false;
             }
         }
 
-        function logout() {
-            sessionStorage.removeItem('gym_admin_auth');
-            location.reload();
+        async function logout() {
+            await supabase.auth.signOut().catch(() => {});
+            showLoginUI();
         }
 
         function switchTab(tab) {
@@ -481,33 +542,35 @@
             reader.readAsDataURL(file);
         }
 
-        function saveProductsToStorage() {
+        async function persistProduct(item, successMsg) {
             try {
-                localStorage.setItem('gym_products_db', JSON.stringify(products));
+                await upsertProduct(item);
+                await loadDashboardData();
+                showToast(successMsg);
+            } catch (err) {
+                console.error('Supabase product save error:', err);
+                try { localStorage.setItem('gym_products_db', JSON.stringify(products)); } catch (_) {}
                 renderAll();
-            } catch (_) {
-                showToast("تعذر الحفظ: مساحة التخزين المحلية ممتلئة (استخدم رابط صورة خارجي).");
+                showToast("تعذر الحفظ في قاعدة البيانات، تم الحفظ محلياً فقط.");
             }
         }
 
-        function quickDispense(id) {
+        async function quickDispense(id) {
             const p = products.find(x => x.id === id);
             if (!p) return;
             if (Math.max(0, p.stock - p.sold) <= 0) return showToast("نفدت الكمية من هذا المنتج!");
-            p.sold += 1;
-            saveProductsToStorage();
-            showToast(`تم صرف قطعة من "${p.name}" — المتبقي: ${p.stock - p.sold}`);
+            const updated = { ...p, sold: p.sold + 1 };
+            await persistProduct(updated, `تم صرف قطعة من "${p.name}" — المتبقي: ${updated.stock - updated.sold}`);
         }
 
-        function quickRestock(id) {
+        async function quickRestock(id) {
             const p = products.find(x => x.id === id);
             if (!p) return;
-            p.stock += 1;
-            saveProductsToStorage();
-            showToast(`تمت إضافة قطعة للمخزون — الإجمالي: ${p.stock}`);
+            const updated = { ...p, stock: p.stock + 1 };
+            await persistProduct(updated, `تمت إضافة قطعة للمخزون — الإجمالي: ${updated.stock}`);
         }
 
-        function saveProduct(e) {
+        async function saveProduct(e) {
             e.preventDefault();
             const editId = document.getElementById('edit-product-id').value;
             const stockVal = Math.max(0, Number(document.getElementById('p-stock').value) || 0);
@@ -527,16 +590,10 @@
                 image: imageValue,
                 description: document.getElementById('p-desc').value.trim()
             };
-            if (editId) {
-                const idx = products.findIndex(p => p.id === Number(editId));
-                if (idx !== -1) products[idx] = item;
-                showToast("تم تعديل المنتج والمخزون بنجاح");
-            } else {
-                products.unshift(item);
-                showToast("تمت إضافة المنتج الجديد للمخزون");
-            }
+
+            const isEdit = Boolean(editId);
             resetForm();
-            saveProductsToStorage();
+            await persistProduct(item, isEdit ? "تم تعديل المنتج والمخزون بنجاح" : "تمت إضافة المنتج الجديد للمخزون");
         }
 
         function editProduct(id) {
@@ -560,11 +617,19 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        function deleteProduct(id) {
+        async function deleteProduct(id) {
             if (!window.confirm("هل أنت متأكد من حذف هذا المنتج؟")) return;
-            products = products.filter(p => p.id !== id);
-            saveProductsToStorage();
-            showToast("تم حذف المنتج");
+            try {
+                await removeProduct(id);
+                await loadDashboardData();
+                showToast("تم حذف المنتج من قاعدة البيانات");
+            } catch (err) {
+                console.error('Supabase product delete error:', err);
+                products = products.filter(p => p.id !== id);
+                try { localStorage.setItem('gym_products_db', JSON.stringify(products)); } catch (_) {}
+                renderAll();
+                showToast("تعذر الحذف من قاعدة البيانات، تم الحذف محلياً.");
+            }
         }
 
         function resetForm() {
@@ -579,7 +644,7 @@
             updateImagePreviewUI("");
         }
 
-        function updateOrder(orderId) {
+        async function updateOrder(orderId) {
             const row = document.querySelector(`tr[data-order-id="${CSS.escape(orderId)}"]`);
             if (!row) return;
             const step = Number(row.querySelector('.order-step')?.value || 1);
@@ -587,10 +652,13 @@
             const note = row.querySelector('.order-note')?.value || '';
             ordersLog[orderId] = { ...ordersLog[orderId], step, eta, note };
             try {
+                await updateOrderStatus(orderId, { step, eta, note });
                 localStorage.setItem('gym_orders_log', JSON.stringify(ordersLog));
-                showToast(`تم تحديث الطلب #${orderId}`);
-            } catch (_) {
-                showToast("تعذر حفظ تحديث الطلب محلياً.");
+                showToast(`تم تحديث الطلب #${orderId} في قاعدة البيانات`);
+            } catch (err) {
+                console.error('Supabase order update error:', err);
+                try { localStorage.setItem('gym_orders_log', JSON.stringify(ordersLog)); } catch (_) {}
+                showToast(`تم حفظ تحديث الطلب #${orderId} محلياً فقط.`);
             }
         }
 
@@ -743,7 +811,7 @@
 
             const orderKeys = Object.keys(ordersLog);
             document.getElementById('orders-table-body').innerHTML = orderKeys.length === 0
-                ? `<tr><td colspan="6" class="p-8 text-center text-zinc-500 text-xs">لا توجد طلبات مسجلة محلياً حتى الآن</td></tr>`
+                ? `<tr><td colspan="6" class="p-8 text-center text-zinc-500 text-xs">لا توجد طلبات مسجلة حتى الآن</td></tr>`
                 : orderKeys.map(id => {
                     const o = ordersLog[id] || {};
                     const safeId = escapeHtml(id);
@@ -788,44 +856,43 @@
                 btn.addEventListener('click', () => switchTab(btn.dataset.tab));
             });
 
-            document.getElementById('products-table-body').addEventListener('click', e => {
+            document.getElementById('products-table-body').addEventListener('click', async e => {
                 const btn = e.target.closest('.prod-action');
                 const row = e.target.closest('tr[data-product-id]');
                 if (!btn || !row) return;
                 const id = Number(row.dataset.productId);
-                if (btn.dataset.action === 'dispense') quickDispense(id);
-                if (btn.dataset.action === 'restock') quickRestock(id);
+                if (btn.dataset.action === 'dispense') await quickDispense(id);
+                if (btn.dataset.action === 'restock') await quickRestock(id);
                 if (btn.dataset.action === 'edit') editProduct(id);
-                if (btn.dataset.action === 'delete') deleteProduct(id);
+                if (btn.dataset.action === 'delete') await deleteProduct(id);
             });
 
-            document.getElementById('orders-table-body').addEventListener('click', e => {
+            document.getElementById('orders-table-body').addEventListener('click', async e => {
                 const btn = e.target.closest('.save-order-btn');
                 const row = e.target.closest('tr[data-order-id]');
                 if (!btn || !row) return;
-                updateOrder(row.dataset.orderId);
+                await updateOrder(row.dataset.orderId);
             });
         }
 
-        window.addEventListener('storage', (e) => {
-            if (e.key === 'gym_products_db') {
-                products = safeLoadProducts();
-                renderAll();
-            }
-            if (e.key === 'gym_orders_log') {
-                ordersLog = safeLoadOrders();
-                renderAll();
+        bindEvents();
+        configureStoreLink();
+
+        supabase.auth.onAuthStateChange((event, session) => {
+            if (session) {
+                showDashboardUI();
+                loadDashboardData();
+            } else if (event === 'SIGNED_OUT') {
+                showLoginUI();
             }
         });
 
-        bindEvents();
-        configureStoreLink();
-        if (sessionStorage.getItem('gym_admin_auth') === '1') {
-            document.getElementById('login-screen').classList.add('hidden');
-            document.getElementById('dashboard-app').classList.remove('hidden');
-            renderAll();
+        const { data: { session } } = await supabase.auth.getSession();
+        if (session) {
+            showDashboardUI();
+            await loadDashboardData();
         } else {
-            refreshIcons();
+            showLoginUI();
         }
     </script>
 </body>
