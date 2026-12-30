@@ -152,9 +152,25 @@
         </section>
     </main>
 
-    <footer id="contact" class="border-t border-white/10 py-10 px-4 text-center text-xs text-zinc-400 space-y-2">
-        <div>متجر أبطال الجمباز — جميع الحقوق محفوظة</div>
-        <div><a href="./admin.html" class="text-emerald-400 hover:underline font-bold">الدخول إلى لوحة التحكم</a></div>
+    <footer id="contact" class="border-t border-white/10 py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto glass-card rounded-3xl p-6 sm:p-8 text-center space-y-5">
+            <div class="space-y-1.5">
+                <h2 class="text-2xl font-black text-white">تواصل معنا</h2>
+                <p class="text-xs sm:text-sm text-zinc-400">للاستفسارات، الطلبات الخاصة، أو متابعة الشحن تواصل معنا مباشرة</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <a href="https://wa.me/201061959392" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-black text-sm flex items-center gap-2 transition-all">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span dir="ltr">01061959392</span>
+                </a>
+                <a href="tel:01061959392" class="px-6 py-3 rounded-2xl glass-card hover:border-emerald-500/40 text-white font-bold text-sm flex items-center gap-2 transition-all">
+                    <i data-lucide="phone" class="w-4 h-4 text-emerald-400"></i>
+                    <span>اتصال مباشر</span>
+                </a>
+                <a href="mailto:bedoakll@instapay" class="hidden"></a>
+            </div>
+            <p class="text-xs text-zinc-500 pt-2">متجر أبطال الجمباز — جميع الحقوق محفوظة</p>
+        </div>
     </footer>
 
     <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-black/65 z-50 opacity-0 pointer-events-none transition-opacity"></div>
