@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>لوحة التحكم الذكية AI | متجر أبطال الجمباز</title>
+    <title>لوحة التحكم الذكية  | متجر أبطال الجمباز</title>
 
     <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=5">
     <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=5">
@@ -38,13 +38,11 @@
 </head>
 <body class="min-h-screen antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
 
-    <!-- خلفية ضوئية ناعمة -->
     <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
         <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-emerald-500/10 blur-3xl"></div>
         <div class="absolute bottom-0 left-0 w-96 h-96 rounded-full bg-sky-500/10 blur-3xl"></div>
     </div>
 
-    <!-- شاشة تسجيل الدخول -->
     <div id="login-screen" class="min-h-screen flex items-center justify-center p-4">
         <div class="glass-card rounded-3xl p-8 w-full max-w-md space-y-6 shadow-2xl border border-emerald-500/25">
             <div class="text-center space-y-3">
@@ -61,17 +59,15 @@
                 <p class="text-xs text-zinc-400">أدخل كلمة المرور لفتح لوحة التحكم الذكية</p>
             </div>
             <form onsubmit="handleLogin(event)" class="space-y-4">
-                <input type="password" id="admin-pass-input" placeholder="كلمة المرور (الافتراضية: 123)" class="w-full px-4 py-3.5 rounded-xl bg-zinc-900 border border-white/10 focus:border-emerald-500 focus:outline-none text-sm font-bold text-white text-center">
+                <input type="password" id="admin-pass-input" placeholder="كلمة المرور (الافتراضية: 1234)" class="w-full px-4 py-3.5 rounded-xl bg-zinc-900 border border-white/10 focus:border-emerald-500 focus:outline-none text-sm font-bold text-white text-center">
                 <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-l from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-zinc-950 font-black text-sm shadow-lg shadow-emerald-500/20 transition-all">دخول للنظام الذكي</button>
                 <p id="login-error" class="text-xs text-red-400 text-center font-bold hidden">كلمة المرور غير صحيحة</p>
             </form>
         </div>
     </div>
 
-    <!-- واجهة الداش بورد -->
     <div id="dashboard-app" class="hidden max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 space-y-6">
 
-        <!-- الهيدر -->
         <header class="flex flex-wrap items-center justify-between gap-4 glass-card p-4 sm:p-5 rounded-3xl">
             <div class="flex items-center gap-3.5">
                 <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center text-zinc-950 shadow-lg shadow-emerald-500/20 overflow-hidden shrink-0 relative">
@@ -91,7 +87,7 @@
                 </div>
             </div>
             <div class="flex flex-wrap items-center gap-2.5">
-                <a id="store-preview-link" href="https://gymnastic-pro.pages.dev/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-black flex items-center gap-2 transition-all">
+                <a id="store-preview-link" href="./index.html" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-black flex items-center gap-2 transition-all">
                     <i data-lucide="external-link" class="w-4 h-4"></i>
                     <span>معاينة المتجر</span>
                 </a>
@@ -106,7 +102,6 @@
             </div>
         </header>
 
-        <!-- باقي الكود كما هو -->
         <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             <div class="glass-card p-4 sm:p-5 rounded-2xl">
                 <div class="flex items-center justify-between">
@@ -154,11 +149,12 @@
                     </div>
                 </div>
                 <div class="flex flex-wrap gap-2">
-                    <button onclick="runAIQuery('restock')" class="px-3 py-1.5 rounded-xl bg-zinc-900/80 hover:bg-zinc-800 border border-white/10 text-[11px] font-bold text-zinc-200 transition-all">إيه اللي قرب يخلص؟</button>
-                    <button onclick="runAIQuery('top')" class="px-3 py-1.5 rounded-xl bg-zinc-900/80 hover:bg-zinc-800 border border-white/10 text-[11px] font-bold text-zinc-200 transition-all">الأكثر مبيعاً</button>
-                    <button onclick="runAIQuery('promo')" class="px-3 py-1.5 rounded-xl bg-zinc-900/80 hover:bg-zinc-800 border border-white/10 text-[11px] font-bold text-zinc-200 transition-all">اقترح عرض خصم</button>
+                    <button type="button" onclick="runAIQuery('restock')" class="px-3 py-1.5 rounded-xl bg-zinc-900/80 hover:bg-zinc-800 border border-white/10 text-[11px] font-bold text-zinc-200 transition-all">إيه اللي قرب يخلص؟</button>
+                    <button type="button" onclick="runAIQuery('top')" class="px-3 py-1.5 rounded-xl bg-zinc-900/80 hover:bg-zinc-800 border border-white/10 text-[11px] font-bold text-zinc-200 transition-all">الأكثر مبيعاً</button>
+                    <button type="button" onclick="runAIQuery('promo')" class="px-3 py-1.5 rounded-xl bg-zinc-900/80 hover:bg-zinc-800 border border-white/10 text-[11px] font-bold text-zinc-200 transition-all">اقترح عرض خصم</button>
                 </div>
             </div>
+            <div id="ai-query-banner" class="hidden p-3.5 rounded-2xl bg-zinc-950/80 border border-emerald-500/30 text-xs text-emerald-200 font-bold"></div>
             <div id="ai-insights-box" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs"></div>
         </section>
 
@@ -180,10 +176,10 @@
         </section>
 
         <div class="flex flex-wrap gap-2">
-            <button onclick="switchTab('products')" id="tab-products" class="px-5 py-2.5 rounded-xl bg-emerald-500 text-zinc-950 font-black text-sm flex items-center gap-2 transition-all">
+            <button type="button" onclick="switchTab('products')" id="tab-products" class="px-5 py-2.5 rounded-xl bg-emerald-500 text-zinc-950 font-black text-sm flex items-center gap-2 transition-all">
                 <i data-lucide="boxes" class="w-4 h-4"></i> إدارة المنتجات والمخزون
             </button>
-            <button onclick="switchTab('orders')" id="tab-orders" class="px-5 py-2.5 rounded-xl glass-card text-zinc-300 hover:text-white font-bold text-sm flex items-center gap-2 transition-all">
+            <button type="button" onclick="switchTab('orders')" id="tab-orders" class="px-5 py-2.5 rounded-xl glass-card text-zinc-300 hover:text-white font-bold text-sm flex items-center gap-2 transition-all">
                 <i data-lucide="truck" class="w-4 h-4"></i> إدارة الطلبات والتتبع
             </button>
         </div>
@@ -260,7 +256,7 @@
                             </label>
                             <button type="button" onclick="clearProductImage()" class="px-3 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-400 text-xs font-bold transition-all">حذف الصورة</button>
                         </div>
-                        <p class="text-[11px] text-zinc-500">تُضغط الصورة وتُحفظ تلقائياً وتظهر في المتجر على الفور.</p>
+                        <p class="text-[11px] text-zinc-500">تُضغط الصورة وتُحفظ محلياً في المتصفح الحالي.</p>
                     </div>
                 </div>
 
@@ -323,6 +319,7 @@
     <script>
         const ADMIN_PASSWORD = "1234";
         const STORE_URL = "https://gymnastic-pro.pages.dev/";
+        const FALLBACK_IMG = "https://placehold.co/600x450/18181b/10b981?text=Gymnastics+Pro";
 
         const DEFAULT_PRODUCTS = [
             { id: 1, name: "بودرة ماغنيسيوم نقية (بلوك 8 قطع)", category: "chalk", price: 380, oldPrice: 450, badge: "الأكثر مبيعاً", stock: 25, sold: 9, image: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=700&q=80", description: "ماغنيسيوم طبيعي 100% لثبات مثالي لليدين أثناء تمارين العقلة والحلق." },
@@ -335,15 +332,55 @@
 
         const CATEGORY_LABELS = { chalk: "بودرة وماغنيسيوم", grips: "جوانتيات وحماية", bands: "أستك ومقاومة", apparel: "ملابس وإكسسوارات" };
 
-        function normalizeProducts(list) {
-            return list.map(p => ({ ...p, stock: typeof p.stock === 'number' ? p.stock : 10, sold: typeof p.sold === 'number' ? p.sold : 0 }));
+        function escapeHtml(value) {
+            return String(value ?? '').replace(/[&<>"']/g, ch => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[ch]));
         }
 
-        let products = normalizeProducts(JSON.parse(localStorage.getItem('gym_products_db') || 'null') || [...DEFAULT_PRODUCTS]);
-        let ordersLog = JSON.parse(localStorage.getItem('gym_orders_log') || '{}');
+        function sanitizeImageUrl(url) {
+            const trimmed = String(url || '').trim();
+            if (!trimmed) return FALLBACK_IMG;
+            if (/^https?:\/\//i.test(trimmed) || /^data:image\/(png|jpe?g|webp|gif);base64,/i.test(trimmed)) {
+                return trimmed;
+            }
+            return FALLBACK_IMG;
+        }
+
+        function normalizeProducts(list) {
+            return (Array.isArray(list) ? list : []).map(p => {
+                const stock = Math.max(0, Number(p.stock) || 0);
+                const sold = Math.min(stock, Math.max(0, Number(p.sold) || 0));
+                return { ...p, stock, sold, image: sanitizeImageUrl(p.image) };
+            });
+        }
+
+        function safeLoadProducts() {
+            try {
+                const raw = localStorage.getItem('gym_products_db');
+                if (!raw) return normalizeProducts(DEFAULT_PRODUCTS);
+                const parsed = JSON.parse(raw);
+                return Array.isArray(parsed) ? normalizeProducts(parsed) : normalizeProducts(DEFAULT_PRODUCTS);
+            } catch (_) {
+                return normalizeProducts(DEFAULT_PRODUCTS);
+            }
+        }
+
+        function safeLoadOrders() {
+            try {
+                const parsed = JSON.parse(localStorage.getItem('gym_orders_log') || '{}');
+                return parsed && typeof parsed === 'object' ? parsed : {};
+            } catch (_) {
+                return {};
+            }
+        }
+
+        let products = safeLoadProducts();
+        let ordersLog = safeLoadOrders();
         let currentImageData = "";
         let stockBarChart = null;
         let categoryPieChart = null;
+        let toastTimer = null;
 
         function configureStoreLink() {
             const link = document.getElementById('store-preview-link');
@@ -364,7 +401,8 @@
             const el = document.getElementById('toast');
             el.textContent = msg;
             el.classList.remove('hidden');
-            setTimeout(() => el.classList.add('hidden'), 3200);
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
         }
 
         function refreshIcons() {
@@ -375,6 +413,7 @@
             e.preventDefault();
             if (document.getElementById('admin-pass-input').value === ADMIN_PASSWORD) {
                 sessionStorage.setItem('gym_admin_auth', '1');
+                document.getElementById('login-error').classList.add('hidden');
                 document.getElementById('login-screen').classList.add('hidden');
                 document.getElementById('dashboard-app').classList.remove('hidden');
                 configureStoreLink();
@@ -397,7 +436,8 @@
         }
 
         function previewImageFromUrl(url) {
-            currentImageData = url.trim();
+            const trimmed = String(url || '').trim();
+            currentImageData = /^https?:\/\//i.test(trimmed) ? trimmed : "";
             updateImagePreviewUI(currentImageData);
         }
 
@@ -418,7 +458,7 @@
 
         function handleImageUpload(e) {
             const file = e.target.files?.[0];
-            if (!file) return;
+            if (!file || !file.type.startsWith('image/')) return;
             const reader = new FileReader();
             reader.onload = (ev) => {
                 const img = new Image();
@@ -440,8 +480,12 @@
         }
 
         function saveProductsToStorage() {
-            localStorage.setItem('gym_products_db', JSON.stringify(products));
-            renderAll();
+            try {
+                localStorage.setItem('gym_products_db', JSON.stringify(products));
+                renderAll();
+            } catch (_) {
+                showToast("تعذر الحفظ: مساحة التخزين المحلية ممتلئة (استخدم رابط صورة خارجي).");
+            }
         }
 
         function quickDispense(id) {
@@ -465,17 +509,20 @@
             e.preventDefault();
             const editId = document.getElementById('edit-product-id').value;
             const stockVal = Math.max(0, Number(document.getElementById('p-stock').value) || 0);
-            const soldVal = Math.max(0, Number(document.getElementById('p-sold').value) || 0);
+            const soldVal = Math.min(stockVal, Math.max(0, Number(document.getElementById('p-sold').value) || 0));
+            const rawUrl = document.getElementById('p-image-url').value.trim();
+            const imageValue = currentImageData || (/^https?:\/\//i.test(rawUrl) ? rawUrl : FALLBACK_IMG);
+
             const item = {
                 id: editId ? Number(editId) : Date.now(),
                 name: document.getElementById('p-name').value.trim(),
                 category: document.getElementById('p-category').value,
                 badge: document.getElementById('p-badge').value.trim(),
-                price: Number(document.getElementById('p-price').value),
-                oldPrice: Number(document.getElementById('p-old-price').value) || 0,
+                price: Math.max(1, Number(document.getElementById('p-price').value) || 1),
+                oldPrice: Math.max(0, Number(document.getElementById('p-old-price').value) || 0),
                 stock: stockVal,
-                sold: Math.min(soldVal, stockVal),
-                image: currentImageData || "https://placehold.co/600x450/18181b/10b981?text=Gymnastics+Pro",
+                sold: soldVal,
+                image: imageValue,
                 description: document.getElementById('p-desc').value.trim()
             };
             if (editId) {
@@ -548,30 +595,35 @@
             box.innerHTML = `
                 <div class="p-3.5 rounded-2xl bg-zinc-950/60 border border-red-500/20 space-y-1">
                     <span class="text-red-400 font-black">⚠️ توصية إعادة تزويد</span>
-                    <p class="text-zinc-300 leading-relaxed">${lowItems.length ? `لديك <strong>${lowItems.length} أصناف</strong> أوشكت على النفاد (${lowItems.map(i => i.name.split(' ')[0]).join('، ')}). يُنصح بطلب كمية إضافية.` : 'كل الأصناف متوفرة بكميات آمنة حالياً.'}</p>
+                    <p class="text-zinc-300 leading-relaxed">${lowItems.length ? `لديك <strong>${lowItems.length} أصناف</strong> أوشكت على النفاد (${escapeHtml(lowItems.map(i => i.name.split(' ')[0]).join('، '))}). يُنصح بطلب كمية إضافية.` : 'كل الأصناف متوفرة بكميات آمنة حالياً.'}</p>
                 </div>
                 <div class="p-3.5 rounded-2xl bg-zinc-950/60 border border-emerald-500/20 space-y-1">
                     <span class="text-emerald-400 font-black">🔥 الأعلى أداءً</span>
-                    <p class="text-zinc-300 leading-relaxed">${topItem ? `<strong>${topItem.name}</strong> هو الأكثر طلباً (${topItem.sold} قطعة منصرفة بإيراد ${(topItem.sold * topItem.price).toLocaleString('en-US')} ج.م).` : 'لا توجد مبيعات مسجلة بعد.'}</p>
+                    <p class="text-zinc-300 leading-relaxed">${topItem ? `<strong>${escapeHtml(topItem.name)}</strong> هو الأكثر طلباً (${topItem.sold} قطعة منصرفة بإيراد ${(topItem.sold * topItem.price).toLocaleString('en-US')} ج.م).` : 'لا توجد مبيعات مسجلة بعد.'}</p>
                 </div>
                 <div class="p-3.5 rounded-2xl bg-zinc-950/60 border border-sky-500/20 space-y-1">
                     <span class="text-sky-400 font-black">💡 فرصة زيادة مبيعات</span>
-                    <p class="text-zinc-300 leading-relaxed">${slowestItem ? `جرّب عمل خصم أو باقة مجمعة على <strong>${slowestItem.name}</strong> لتحريك مخزونه (${Math.max(0, slowestItem.stock - slowestItem.sold)} متاح).` : 'استمر في تحديث العروض لتحفيز الطلب.'}</p>
+                    <p class="text-zinc-300 leading-relaxed">${slowestItem ? `جرّب عمل خصم أو باقة مجمعة على <strong>${escapeHtml(slowestItem.name)}</strong> لتحريك مخزونه (${Math.max(0, slowestItem.stock - slowestItem.sold)} متاح).` : 'استمر في تحديث العروض لتحفيز الطلب.'}</p>
                 </div>
             `;
         }
 
         function runAIQuery(type) {
+            const banner = document.getElementById('ai-query-banner');
+            let message = '';
             if (type === 'restock') {
                 const low = products.filter(p => Math.max(0, p.stock - p.sold) <= 3);
-                showToast(low.length ? `AI: اطلب فوراً من ${low.map(i => i.name).join(' و ')}` : 'AI: المخزون ممتاز، لا يوجد نواقص!');
+                message = low.length ? `اطلب فوراً من: ${low.map(i => i.name).join(' و ')}` : 'المخزون ممتاز، لا يوجد نواقص حالياً.';
             } else if (type === 'top') {
                 const top = [...products].sort((a, b) => b.sold - a.sold)[0];
-                showToast(top ? `AI: الأكثر مبيعاً هو "${top.name}" (${top.sold} قطعة)` : 'AI: لا توجد بيانات كافية');
+                message = top ? `الأكثر مبيعاً هو "${top.name}" (${top.sold} قطعة منصرفة).` : 'لا توجد بيانات كافية.';
             } else if (type === 'promo') {
                 const slow = [...products].sort((a, b) => a.sold - b.sold)[0];
-                showToast(slow ? `AI: اقترح خصم 15% على "${slow.name}" لرفع المبيعات` : 'AI: لا توجد بيانات كافية');
+                message = slow ? `اقترح خصم 15% على "${slow.name}" لرفع معدل الصرف.` : 'لا توجد بيانات كافية.';
             }
+            banner.textContent = `AI: ${message}`;
+            banner.classList.remove('hidden');
+            showToast(`AI: ${message}`);
         }
 
         function renderCharts() {
@@ -652,30 +704,30 @@
                     <tr class="hover:bg-white/5 transition-colors">
                         <td class="p-4">
                             <div class="flex items-center gap-3">
-                                <img src="${p.image}" class="w-12 h-12 rounded-xl object-cover bg-zinc-900 shrink-0" onerror="this.src='https://placehold.co/100x100/18181b/10b981?text=Pro'">
+                                <img src="${escapeHtml(sanitizeImageUrl(p.image))}" class="w-12 h-12 rounded-xl object-cover bg-zinc-900 shrink-0" onerror="this.src='https://placehold.co/100x100/18181b/10b981?text=Pro'">
                                 <div>
-                                    <div class="font-bold text-white text-xs sm:text-sm">${p.name}</div>
-                                    <span class="text-[11px] text-zinc-400">${CATEGORY_LABELS[p.category] || p.category}</span>
+                                    <div class="font-bold text-white text-xs sm:text-sm">${escapeHtml(p.name)}</div>
+                                    <span class="text-[11px] text-zinc-400">${escapeHtml(CATEGORY_LABELS[p.category] || p.category)}</span>
                                 </div>
                             </div>
                         </td>
                         <td class="p-4 font-black text-white whitespace-nowrap">
-                            ${p.price} ج.م
-                            ${p.oldPrice ? `<span class="block text-[10px] text-zinc-500 line-through">${p.oldPrice} ج.م</span>` : ''}
+                            ${Number(p.price)} ج.م
+                            ${p.oldPrice ? `<span class="block text-[10px] text-zinc-500 line-through">${Number(p.oldPrice)} ج.م</span>` : ''}
                         </td>
                         <td class="p-4 text-center font-bold text-zinc-300">${p.stock}</td>
                         <td class="p-4 text-center font-black text-amber-400">${p.sold}</td>
                         <td class="p-4 text-center whitespace-nowrap">${statusBadge}</td>
                         <td class="p-4 text-center">
                             <div class="inline-flex items-center gap-1.5">
-                                <button onclick="quickDispense(${p.id})" class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 text-[11px] font-black">- صرف 1</button>
-                                <button onclick="quickRestock(${p.id})" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-[11px] font-black">+ إضافة 1</button>
+                                <button type="button" onclick="quickDispense(${p.id})" class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 text-[11px] font-black">- صرف 1</button>
+                                <button type="button" onclick="quickRestock(${p.id})" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-[11px] font-black">+ إضافة 1</button>
                             </div>
                         </td>
                         <td class="p-4 text-center">
                             <div class="inline-flex items-center gap-1.5">
-                                <button onclick="editProduct(${p.id})" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold">تعديل</button>
-                                <button onclick="deleteProduct(${p.id})" class="px-3 py-1.5 rounded-lg bg-red-500/20 hover:bg-red-500/30 text-red-400 text-xs font-bold">حذف</button>
+                                <button type="button" onclick="editProduct(${p.id})" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold">تعديل</button>
+                                <button type="button" onclick="deleteProduct(${p.id})" class="px-3 py-1.5 rounded-lg bg-red-500/20 hover:bg-red-500/30 text-red-400 text-xs font-bold">حذف</button>
                             </div>
                         </td>
                     </tr>`;
@@ -685,22 +737,23 @@
             document.getElementById('orders-table-body').innerHTML = orderKeys.length === 0
                 ? `<tr><td colspan="6" class="p-8 text-center text-zinc-500 text-xs">لا توجد طلبات مسجلة محلياً حتى الآن</td></tr>`
                 : orderKeys.map(id => {
-                    const o = ordersLog[id];
+                    const o = ordersLog[id] || {};
+                    const safeId = escapeHtml(id);
                     return `
                         <tr>
-                            <td class="p-4 font-black text-emerald-400" dir="ltr">#${id}</td>
-                            <td class="p-4 text-white text-xs">${o.customer || '-'}</td>
+                            <td class="p-4 font-black text-emerald-400" dir="ltr">#${safeId}</td>
+                            <td class="p-4 text-white text-xs">${escapeHtml(o.customer || '-')}</td>
                             <td class="p-4">
-                                <select id="step-${id}" class="bg-zinc-900 border border-white/10 rounded-lg px-2 py-1 text-xs text-white">
+                                <select id="step-${safeId}" class="bg-zinc-900 border border-white/10 rounded-lg px-2 py-1 text-xs text-white">
                                     <option value="1" ${o.step==1?'selected':''}>1 - تم الاستلام</option>
                                     <option value="2" ${o.step==2?'selected':''}>2 - جاري التجهيز</option>
                                     <option value="3" ${o.step==3?'selected':''}>3 - في الطريق</option>
                                     <option value="4" ${o.step==4?'selected':''}>4 - تم التسليم</option>
                                 </select>
                             </td>
-                            <td class="p-4"><input id="eta-${id}" value="${o.eta || ''}" class="bg-zinc-900 border border-white/10 rounded-lg px-2 py-1 text-xs text-white w-32"></td>
-                            <td class="p-4"><input id="note-${id}" value="${o.note || ''}" class="bg-zinc-900 border border-white/10 rounded-lg px-2 py-1 text-xs text-white w-48"></td>
-                            <td class="p-4"><button onclick="updateOrder('${id}')" class="px-3 py-1.5 rounded-lg bg-emerald-500 text-zinc-950 font-bold text-xs">حفظ</button></td>
+                            <td class="p-4"><input id="eta-${safeId}" value="${escapeHtml(o.eta || '')}" class="bg-zinc-900 border border-white/10 rounded-lg px-2 py-1 text-xs text-white w-32"></td>
+                            <td class="p-4"><input id="note-${safeId}" value="${escapeHtml(o.note || '')}" class="bg-zinc-900 border border-white/10 rounded-lg px-2 py-1 text-xs text-white w-48"></td>
+                            <td class="p-4"><button type="button" onclick="updateOrder('${safeId}')" class="px-3 py-1.5 rounded-lg bg-emerald-500 text-zinc-950 font-bold text-xs">حفظ</button></td>
                         </tr>`;
                 }).join('');
 
@@ -708,6 +761,17 @@
             renderCharts();
             refreshIcons();
         }
+
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'gym_products_db') {
+                products = safeLoadProducts();
+                renderAll();
+            }
+            if (e.key === 'gym_orders_log') {
+                ordersLog = safeLoadOrders();
+                renderAll();
+            }
+        });
 
         configureStoreLink();
         if (sessionStorage.getItem('gym_admin_auth') === '1') {
@@ -720,3 +784,58 @@
     </script>
 </body>
 </html>
+```[cite: 2]
+
+---
+
+### 2. تعديلات `index_2.html` (أهم الفروق الجوهرية)
+* أضف `escapeHtml` و `sanitizeImageUrl` داخل `<script>` واستخدمهما في `renderProducts` و `updateCartUI` بدل الحقن المباشر[cite: 3].
+* في `addToCart` و `updateCartUI`: اربط السعر بـ `PRODUCTS.find(p => p.id === item.id)?.price ?? item.price` حتى يظهر السعر المحدث لو غيّرته في الداش بورد قبل إتمام الطلب[cite: 2, 3].
+* في `showTrackingResult`: اقرأ `gym_orders_log` بأمان داخل `try/catch`، وتأكد أن رابط `site.webmanifest` والـ icons يستخدم نفس النسخة (`?v=5`) الموحّدة مع `admin.html`[cite: 2, 3, 4].
+
+```js
+function escapeHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[ch]));
+}
+
+function sanitizeImageUrl(url) {
+    const trimmed = String(url || '').trim();
+    if (/^https?:\/\//i.test(trimmed) || /^data:image\/(png|jpe?g|webp|gif);base64,/i.test(trimmed)) {
+        return trimmed;
+    }
+    return "https://placehold.co/600x450/18181b/10b981?text=Gymnastics+Pro";
+}
+```[cite: 3]
+
+---
+
+### 3. `site.webmanifest` المحدّث
+
+```json
+{
+  "name": "متجر أبطال الجمباز",
+  "short_name": "أبطال الجمباز",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#10b981",
+  "icons": [
+    {
+      "src": "./icon-192.png?v=5",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png?v=5",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
+```[cite: 4]
