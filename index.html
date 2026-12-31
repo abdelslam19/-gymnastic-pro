@@ -3,542 +3,536 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>متجر أبطال الجمباز | GYMNASTICS PRO - أدوات ومستلزمات الجمباز الاحترافية</title>
-
+    <title>متجر أبطال الجمباز | معدات وتجهيزات احترافية</title>
     <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=5">
-    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=5">
-    <link rel="manifest" href="./site.webmanifest?v=5">
-    <meta name="theme-color" content="#10b981">
-
+    <link rel="apple-touch-icon" href="./icon-192.png?v=5">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
-    <script defer src="https://unpkg.com/lucide@latest"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: { cairo: ['Cairo', 'sans-serif'] },
-                    colors: { obsidian: '#09090b', surface: '#111115', emeraldGlow: '#10b981', amberGlow: '#f59e0b' }
+                    colors: {
+                        brand: {
+                            50: '#ecfdf5',
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            900: '#064e3b'
+                        }
+                    }
                 }
             }
-        }
+        };
     </script>
     <style>
-        body { font-family: 'Cairo', system-ui, -apple-system, sans-serif; background-color: #09090b; color: #f4f4f5; overflow-x: hidden; }
-        .glass-card { background: rgba(24, 24, 27, 0.65); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.08); }
-        .glass-nav { background: rgba(9, 9, 11, 0.85); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
-        .toast-enter { transform: translateY(0) scale(1); opacity: 1; }
-        .toast-exit { transform: translateY(20px) scale(0.95); opacity: 0; pointer-events: none; }
-        .payment-option.active { border-color: rgba(16, 185, 129, 0.7); background: rgba(16, 185, 129, 0.14); }
-        ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: #09090b; }
-        ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 9999px; }
-        ::-webkit-scrollbar-thumb:hover { background: #10b981; }
+        body { font-family: 'Cairo', sans-serif; background: #09090b; color: #f4f4f5; }
+        .glass { background: rgba(24, 24, 27, 0.78); backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.08); }
+        .product-card:hover .product-img { transform: scale(1.06); }
+        .product-img { transition: transform 0.35s ease; }
     </style>
 </head>
-<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+<body class="min-h-screen flex flex-col selection:bg-emerald-500 selection:text-zinc-950">
 
-    <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
-        <div class="absolute -top-32 -right-32 w-[30rem] h-[30rem] rounded-full bg-emerald-500/10 blur-3xl"></div>
-        <div class="absolute top-1/3 -left-32 w-[28rem] h-[28rem] rounded-full bg-teal-500/10 blur-3xl"></div>
-    </div>
-
-    <header class="fixed top-0 inset-x-0 z-40 glass-nav">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-            <a href="#home" class="flex items-center gap-3 group shrink-0">
-                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center text-zinc-950 shadow-lg shadow-emerald-500/20 overflow-hidden relative">
-                    <img src="./icon-192.png?v=5" alt="لوجو متجر أبطال الجمباز" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); document.getElementById('nav-logo-fallback').classList.remove('hidden');">
-                    <svg id="nav-logo-fallback" class="hidden w-6 h-6 text-zinc-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M6.5 6.5h11M6.5 17.5h11M4 10v4M20 10v4M7 7v10M17 7v10M2 11v2M22 11v2"/>
-                    </svg>
-                </div>
+    <!-- الشريط العلوي -->
+    <header class="sticky top-0 z-40 glass border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <a href="#top" class="flex items-center gap-2.5 shrink-0">
+                <img src="./icon-192.png?v=5" alt="شعار المتجر" class="w-9 h-9 rounded-xl object-cover border border-emerald-500/40" onerror="this.style.display='none'">
                 <div>
-                    <span class="block text-base sm:text-lg font-black text-white leading-tight">متجر أبطال الجمباز</span>
-                    <span class="block text-[10px] font-bold tracking-widest text-emerald-400 uppercase">GYMNASTICS PRO</span>
+                    <div class="text-sm sm:text-base font-black text-white leading-none">أبطال الجمباز</div>
+                    <div id="store-sync-status" class="text-[10px] text-amber-400 mt-0.5">جاري المزامنة...</div>
                 </div>
             </a>
 
-            <nav class="hidden md:flex items-center gap-7 text-sm font-bold text-zinc-300">
-                <a href="#home" class="hover:text-emerald-400 transition-colors">الرئيسية</a>
-                <a href="#products" class="hover:text-emerald-400 transition-colors">المنتجات</a>
-                <a href="#track-order" class="hover:text-emerald-400 transition-colors">تتبع الطلب</a>
-                <a href="#contact" class="hover:text-emerald-400 transition-colors">تواصل معنا</a>
+            <nav class="hidden md:flex items-center gap-6 text-sm font-bold text-zinc-300">
+                <a href="#products-section" class="hover:text-emerald-400 transition-colors">المنتجات</a>
+                <a href="#track-section" class="hover:text-emerald-400 transition-colors">تتبع الطلب</a>
+                <a href="./admin.html" class="hover:text-emerald-400 transition-colors">لوحة التحكم</a>
             </nav>
 
-            <button type="button" onclick="toggleCart()" class="relative flex items-center gap-2.5 px-4 py-2.5 rounded-2xl glass-card hover:border-emerald-500/50 transition-all">
-                <i data-lucide="shopping-bag" class="w-5 h-5 text-emerald-400"></i>
-                <span class="hidden sm:inline text-sm font-bold text-white">السلة</span>
-                <span id="cart-badge" class="min-w-[22px] h-[22px] px-1.5 rounded-full bg-emerald-500 text-zinc-950 text-xs font-black flex items-center justify-center">0</span>
-            </button>
+            <div class="flex items-center gap-2">
+                <button type="button" id="open-track-btn" class="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-bold text-zinc-200 transition-colors">
+                    تتبع طلب
+                </button>
+                <button type="button" id="open-cart-btn" class="relative px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-xs sm:text-sm font-black transition-all flex items-center gap-2">
+                    <span>السلة</span>
+                    <span id="cart-count" class="px-1.5 py-0.5 rounded-md bg-zinc-950 text-emerald-400 text-xs font-black">0</span>
+                </button>
+            </div>
         </div>
     </header>
 
-    <main>
-        <section id="home" class="pt-32 pb-16 px-4 sm:px-6 lg:px-8">
-            <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                <div class="lg:col-span-7 space-y-6 text-center lg:text-right">
-                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card border-emerald-500/30 text-emerald-300 text-xs font-bold">
-                        <span id="db-status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-                        <span id="db-status-text">جاري فحص الاتصال بقاعدة البيانات...</span>
-                    </div>
-                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-tight">
-                        جهّز نفسك للبطولات مع <span class="text-transparent bg-clip-text bg-gradient-to-l from-emerald-400 to-teal-300">متجر أبطال الجمباز</span>
+    <main id="top" class="flex-1">
+        <!-- البانر الرئيسي -->
+        <section class="relative overflow-hidden border-b border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                <div class="space-y-5">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold">
+                        مزامنة لحظية للمخزون والطلبات
+                    </span>
+                    <h1 class="text-3xl sm:text-5xl font-black text-white leading-tight">
+                        تجهيزات جمباز احترافية <span class="text-emerald-400">لكل بطل</span>
                     </h1>
-                    <p class="text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-                        أدوات ومستلزمات جمباز احترافية: بودرة ماغنيسيوم نقية، جوانتيات جلد، أستك مقاومة، ومشدات داعمة مع مزامنة مباشرة للأسعار والمخزون وتأكيد الطلب على واتساب.
+                    <p class="text-zinc-400 text-sm sm:text-base leading-relaxed max-w-xl">
+                        بودرة ماغنيسيوم نقية، جوانتيات جلد، أستك مرونة، وإكسسوارات تدريب بأحدث الأسعار والمخزون المباشر من لوحة التحكم.
                     </p>
-                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3">
-                        <a href="#products" class="px-7 py-3.5 rounded-2xl bg-gradient-to-l from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-zinc-950 font-black text-sm shadow-lg shadow-emerald-500/20 transition-all">تصفح المنتجات</a>
-                        <button type="button" onclick="openGeneralWhatsApp()" class="px-7 py-3.5 rounded-2xl glass-card hover:border-emerald-500/40 text-white font-bold text-sm transition-all">استشارة واتساب</button>
+                    <div class="flex flex-wrap gap-3">
+                        <a href="#products-section" class="px-6 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-black text-sm transition-all">
+                            تصفح المنتجات
+                        </a>
+                        <a href="#track-section" class="px-6 py-3 rounded-2xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-sm transition-all">
+                            تتبع شحنتك
+                        </a>
                     </div>
                 </div>
-                <div class="lg:col-span-5">
-                    <div class="glass-card rounded-3xl p-4 border-emerald-500/20 shadow-2xl">
-                        <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=900&q=80" alt="معدات الجمباز الاحترافية" class="w-full aspect-[4/3] object-cover rounded-2xl" onerror="this.src='https://placehold.co/800x600/18181b/10b981?text=Gymnastics+Pro'">
-                    </div>
+                <div class="glass rounded-3xl p-4 sm:p-5">
+                    <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=1000&q=80" alt="معدات الجمباز" class="w-full h-64 sm:h-80 object-cover rounded-2xl">
                 </div>
             </div>
         </section>
 
-        <section id="track-order" class="py-10 px-4 sm:px-6 lg:px-8">
-            <div class="max-w-4xl mx-auto glass-card rounded-3xl p-6 sm:p-8 space-y-5">
-                <div class="text-center space-y-1.5">
-                    <h2 class="text-2xl font-black text-white">تتبع طلبك</h2>
-                    <p class="text-xs text-zinc-400">أدخل رقم الطلب (مثال: <span class="text-emerald-400 font-bold" dir="ltr">GYM-1001</span>)</p>
+        <!-- قسم المنتجات -->
+        <section id="products-section" class="max-w-7xl mx-auto px-4 sm:px-6 py-12 space-y-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl font-black text-white">المنتجات المتاحة</h2>
+                    <p id="products-count-label" class="text-xs text-zinc-400 mt-1">جاري تحميل المنتجات...</p>
                 </div>
-                <form onsubmit="handleTrackOrder(event)" class="flex flex-col sm:flex-row gap-3 max-w-xl mx-auto">
-                    <input type="text" id="track-order-input" placeholder="GYM-1001" dir="ltr" class="flex-1 px-4 py-3 rounded-2xl bg-zinc-900 border border-white/10 focus:border-emerald-500 focus:outline-none text-sm font-bold text-white uppercase">
-                    <button type="submit" class="px-6 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-black text-sm transition-all">تتبع الآن</button>
+
+                <div class="flex flex-col sm:flex-row gap-2.5">
+                    <input type="search" id="search-input" placeholder="ابحث عن منتج..." class="px-4 py-2.5 rounded-xl bg-zinc-900 border border-white/10 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-emerald-500">
+                    <select id="category-filter" class="px-4 py-2.5 rounded-xl bg-zinc-900 border border-white/10 text-sm text-white focus:outline-none focus:border-emerald-500">
+                        <option value="all">كل الأقسام</option>
+                        <option value="chalk">بودرة وماغنيسيوم</option>
+                        <option value="grips">جوانتيات وحماية</option>
+                        <option value="bands">أستك ومقاومة</option>
+                        <option value="apparel">ملابس وإكسسوارات</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </section>
+
+        <!-- قسم تتبع الطلب -->
+        <section id="track-section" class="max-w-4xl mx-auto px-4 sm:px-6 pb-16">
+            <div class="glass rounded-3xl p-6 sm:p-8 space-y-5">
+                <div>
+                    <h2 class="text-xl font-black text-white">تتبع حالة طلبك</h2>
+                    <p class="text-xs text-zinc-400 mt-1">أدخل رقم الطلب لمعرفة مرحلته الحالية والوقت المتوقع للتسليم.</p>
+                </div>
+                <form id="track-form" class="flex flex-col sm:flex-row gap-3">
+                    <input type="text" id="track-order-id" required placeholder="مثال: ORD-123456" dir="ltr" class="flex-1 px-4 py-3 rounded-xl bg-zinc-900 border border-white/10 text-sm text-white focus:outline-none focus:border-emerald-500">
+                    <button type="submit" class="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-black text-sm transition-all">
+                        بحث عن الطلب
+                    </button>
                 </form>
-                <div id="last-order-hint" class="hidden text-center">
-                    <button type="button" onclick="fillLastOrderId()" class="text-xs text-emerald-400 underline">آخر طلب لك: <span id="last-order-id-badge" dir="ltr"></span></button>
-                </div>
-                <div id="tracking-result" class="hidden pt-5 border-t border-white/10 space-y-4">
-                    <div class="flex flex-wrap items-center justify-between gap-3 bg-zinc-900/70 p-4 rounded-2xl">
-                        <div><span class="text-[11px] text-zinc-400 block">رقم الطلب</span><span id="track-res-id" class="text-lg font-black text-white" dir="ltr">#GYM-1001</span></div>
-                        <div><span class="text-[11px] text-zinc-400 block">الوقت المتبقي</span><span id="track-res-eta" class="text-sm font-black text-amber-400">-</span></div>
-                    </div>
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                        <div id="track-step-1" class="p-3 rounded-2xl bg-zinc-900 border border-white/10 text-center text-xs font-bold">1. تم الاستلام</div>
-                        <div id="track-step-2" class="p-3 rounded-2xl bg-zinc-900 border border-white/10 text-center text-xs font-bold">2. جاري التجهيز</div>
-                        <div id="track-step-3" class="p-3 rounded-2xl bg-zinc-900 border border-white/10 text-center text-xs font-bold">3. في الطريق</div>
-                        <div id="track-step-4" class="p-3 rounded-2xl bg-zinc-900 border border-white/10 text-center text-xs font-bold">4. تم التسليم</div>
-                    </div>
-                    <div class="flex flex-wrap items-center justify-between gap-3">
-                        <p id="track-res-status-msg" class="text-xs text-zinc-300"></p>
-                        <button type="button" onclick="askAboutTrackedOrder()" class="px-4 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-xs font-bold transition-all">تأكيد عبر واتساب</button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="products" class="py-12 px-4 sm:px-6 lg:px-8">
-            <div class="max-w-7xl mx-auto space-y-8">
-                <div class="text-center space-y-2">
-                    <h2 class="text-3xl font-black text-white">المنتجات المتاحة</h2>
-                    <p class="text-sm text-zinc-400">اختر القسم المناسب وأضف منتجاتك إلى السلة</p>
-                </div>
-                <div class="flex flex-wrap items-center justify-center gap-2.5">
-                    <button type="button" data-filter="all" class="filter-btn px-5 py-2.5 rounded-xl bg-emerald-500 text-zinc-950 font-black text-xs sm:text-sm">الكل</button>
-                    <button type="button" data-filter="chalk" class="filter-btn px-5 py-2.5 rounded-xl glass-card text-zinc-300 font-bold text-xs sm:text-sm">بودرة وماغنيسيوم</button>
-                    <button type="button" data-filter="grips" class="filter-btn px-5 py-2.5 rounded-xl glass-card text-zinc-300 font-bold text-xs sm:text-sm">جوانتيات وحماية</button>
-                    <button type="button" data-filter="bands" class="filter-btn px-5 py-2.5 rounded-xl glass-card text-zinc-300 font-bold text-xs sm:text-sm">أستك ومقاومة</button>
-                    <button type="button" data-filter="apparel" class="filter-btn px-5 py-2.5 rounded-xl glass-card text-zinc-300 font-bold text-xs sm:text-sm">ملابس وإكسسوارات</button>
-                </div>
-                <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                <div id="track-result" class="hidden rounded-2xl bg-zinc-900/90 border border-white/10 p-5 space-y-3 text-sm"></div>
             </div>
         </section>
     </main>
 
-    <footer id="contact" class="border-t border-white/10 py-12 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-4xl mx-auto glass-card rounded-3xl p-6 sm:p-8 text-center space-y-5">
-            <div class="space-y-1.5">
-                <h2 class="text-2xl font-black text-white">تواصل معنا</h2>
-                <p class="text-xs sm:text-sm text-zinc-400">للاستفسارات، الطلبات الخاصة، أو متابعة الشحن تواصل معنا مباشرة</p>
-            </div>
-            <div class="flex flex-wrap items-center justify-center gap-3">
-                <a href="https://wa.me/201061959392" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-black text-sm flex items-center gap-2 transition-all">
-                    <i data-lucide="message-circle" class="w-4 h-4"></i>
-                    <span dir="ltr">01061959392</span>
-                </a>
-                <a href="tel:01061959392" class="px-6 py-3 rounded-2xl glass-card hover:border-emerald-500/40 text-white font-bold text-sm flex items-center gap-2 transition-all">
-                    <i data-lucide="phone" class="w-4 h-4 text-emerald-400"></i>
-                    <span>اتصال مباشر</span>
-                </a>
-                <a href="mailto:bedoakll@instapay" class="hidden"></a>
-            </div>
-            <p class="text-xs text-zinc-500 pt-2">متجر أبطال الجمباز — جميع الحقوق محفوظة</p>
-        </div>
+    <!-- فوتر -->
+    <footer class="border-t border-white/10 py-6 text-center text-xs text-zinc-500">
+        متجر أبطال الجمباز — جميع الحقوق محفوظة
     </footer>
 
-    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-black/65 z-50 opacity-0 pointer-events-none transition-opacity"></div>
-    <aside id="cart-drawer" class="fixed top-0 left-0 h-full w-full max-w-lg bg-zinc-950 border-r border-white/10 z-50 transform -translate-x-full transition-transform flex flex-col">
-        <div class="p-5 border-b border-white/10 flex items-center justify-between">
-            <h3 class="text-base font-black text-white">سلة التسوق (<span id="cart-drawer-count">0</span>)</h3>
-            <button type="button" onclick="toggleCart()" class="p-2 rounded-xl hover:bg-white/10 text-zinc-400"><i data-lucide="x" class="w-5 h-5"></i></button>
-        </div>
-        <div class="flex-1 overflow-y-auto p-5 space-y-5">
-            <div id="cart-items-container" class="space-y-3"></div>
-            <div id="checkout-form-section" class="hidden space-y-3 pt-4 border-t border-white/10">
-                <input type="text" id="customer-name" placeholder="الاسم بالكامل *" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-white/10 text-sm text-white">
-                <input type="tel" id="customer-phone" placeholder="رقم الموبايل / واتساب *" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-white/10 text-sm text-white text-right">
-                <select id="customer-city" onchange="updateCartUI()" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-white/10 text-sm text-white">
-                    <option value="القاهرة" data-shipping="50">القاهرة (50 ج.م)</option>
-                    <option value="الجيزة" data-shipping="50">الجيزة (50 ج.م)</option>
-                    <option value="الإسكندرية" data-shipping="65">الإسكندرية (65 ج.م)</option>
-                    <option value="باقي المحافظات" data-shipping="75">باقي المحافظات (75 ج.م)</option>
-                </select>
-                <textarea id="customer-address" rows="2" placeholder="العنوان بالتفصيل *" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-white/10 text-sm text-white"></textarea>
-                <textarea id="customer-notes" rows="2" placeholder="ملاحظات إضافية (اختياري)" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-white/10 text-sm text-white"></textarea>
-                <div class="grid grid-cols-3 gap-2">
-                    <button type="button" id="pay-cod" onclick="selectPayment('cod')" class="payment-option active p-2.5 rounded-xl border border-white/10 text-xs font-bold">عند الاستلام</button>
-                    <button type="button" id="pay-instapay" onclick="selectPayment('instapay')" class="payment-option p-2.5 rounded-xl border border-white/10 text-xs font-bold">إنستا باي</button>
-                    <button type="button" id="pay-vodafone" onclick="selectPayment('vodafone')" class="payment-option p-2.5 rounded-xl border border-white/10 text-xs font-bold">فودافون كاش</button>
-                </div>
-                <div id="transfer-info-box" class="hidden p-3 rounded-xl bg-zinc-900 border border-emerald-500/30 text-xs space-y-2">
-                    <p id="transfer-info-text" class="text-emerald-300 font-bold"></p>
-                    <label class="block text-zinc-300">صورة التحويل (اختياري): <input type="file" id="transfer-proof-input" accept="image/*" class="mt-1 block text-[11px]"></label>
-                </div>
+    <!-- درج السلة -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+        <div id="cart-backdrop" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+        <aside class="relative mr-auto h-full w-full max-w-md bg-zinc-950 border-r border-white/10 flex flex-col">
+            <div class="p-5 border-b border-white/10 flex items-center justify-between">
+                <h3 class="text-lg font-black text-white">سلة المشتريات</h3>
+                <button type="button" id="close-cart-btn" class="px-3 py-1.5 rounded-lg bg-zinc-800 text-xs font-bold text-zinc-300">إغلاق</button>
             </div>
-        </div>
-        <div id="cart-footer" class="hidden p-5 border-t border-white/10 space-y-3">
-            <div class="flex justify-between text-xs text-zinc-400"><span>المجموع:</span><span id="cart-subtotal" class="text-white font-bold">0 ج.م</span></div>
-            <div class="flex justify-between text-xs text-zinc-400"><span>الشحن:</span><span id="cart-shipping" class="text-white font-bold">50 ج.م</span></div>
-            <div class="flex justify-between text-base font-black"><span>الإجمالي:</span><span id="cart-total" class="text-emerald-400">0 ج.م</span></div>
-            <button id="checkout-submit-btn" type="button" onclick="checkoutViaWhatsApp()" class="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-black text-sm transition-all">تأكيد الطلب وإرسال واتساب</button>
-        </div>
-    </aside>
-
-    <div id="toast" class="fixed bottom-6 right-6 z-50 toast-exit transition-all">
-        <div class="glass-card px-4 py-3 rounded-2xl border border-emerald-500/30 text-xs sm:text-sm font-bold text-white shadow-2xl" id="toast-message">تم</div>
+            <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+            <div class="p-5 border-t border-white/10 space-y-3 bg-zinc-900/60">
+                <div class="flex justify-between text-sm text-zinc-300"><span>المجموع الفرعي</span><span id="cart-subtotal">0 ج.م</span></div>
+                <div class="flex justify-between text-sm text-zinc-300"><span>الشحن</span><span id="cart-shipping">60 ج.م</span></div>
+                <div class="flex justify-between text-base font-black text-white"><span>الإجمالي</span><span id="cart-total" class="text-emerald-400">0 ج.م</span></div>
+                <button type="button" id="open-checkout-btn" disabled class="w-full py-3 rounded-xl bg-emerald-500 disabled:opacity-40 hover:bg-emerald-400 text-zinc-950 font-black text-sm transition-all">
+                    إتمام الطلب
+                </button>
+            </div>
+        </aside>
     </div>
 
-    <script>
-        // ====== إعدادات Supabase (ضع بياناتك هنا فقط) ======
-        const SUPABASE_URL = "https://tpgiuzzfvwypvdxkqjrw.supabase.co";
-        const SUPABASE_ANON_KEY = "sb_publishable_zw7XvofDlIgRk8pNqI-OSw_MIoOuHIh";
-        // ==================================================
+    <!-- نافذة إتمام الطلب -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div id="checkout-backdrop" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+        <form id="checkout-form" class="relative glass rounded-3xl p-6 w-full max-w-lg space-y-3.5 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-black text-white">تأكيد بيانات الطلب</h3>
+                <button type="button" id="close-checkout-btn" class="px-2.5 py-1 rounded-lg bg-zinc-800 text-xs text-zinc-300">إغلاق</button>
+            </div>
+            <input type="text" id="cust-name" required placeholder="الاسم الكامل" class="w-full px-4 py-2.5 rounded-xl bg-zinc-900 border border-white/10 text-sm">
+            <input type="tel" id="cust-phone" required placeholder="رقم الهاتف / واتساب" class="w-full px-4 py-2.5 rounded-xl bg-zinc-900 border border-white/10 text-sm">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input type="text" id="cust-city" required placeholder="المحافظة / المدينة" class="px-4 py-2.5 rounded-xl bg-zinc-900 border border-white/10 text-sm">
+                <select id="cust-payment" class="px-4 py-2.5 rounded-xl bg-zinc-900 border border-white/10 text-sm">
+                    <option value="الدفع عند الاستلام">الدفع عند الاستلام</option>
+                    <option value="محفظة إلكترونية / إنستا باي">محفظة إلكترونية / إنستا باي</option>
+                </select>
+            </div>
+            <input type="text" id="cust-address" required placeholder="العنوان بالتفصيل" class="w-full px-4 py-2.5 rounded-xl bg-zinc-900 border border-white/10 text-sm">
+            <textarea id="cust-notes" rows="2" placeholder="ملاحظات إضافية (اختياري)" class="w-full px-4 py-2.5 rounded-xl bg-zinc-900 border border-white/10 text-sm"></textarea>
+            <div id="checkout-summary" class="rounded-xl bg-zinc-900 p-3 text-xs text-zinc-300 flex justify-between"></div>
+            <button type="submit" id="submit-order-btn" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-black text-sm transition-all">
+                تأكيد وإرسال الطلب
+            </button>
+        </form>
+    </div>
 
-        const STORE_CONFIG = {
-            name: "متجر أبطال الجمباز",
-            whatsappNumber: "201061959392",
-            instapayAddress: "bedoakll@instapay",
-            vodafoneCashNumber: "01061959392",
-            currency: "ج.م",
-            fallbackImg: "https://placehold.co/600x450/18181b/10b981?text=Gymnastics+Pro"
+    <!-- إشعار سريع -->
+    <div id="toast" class="fixed bottom-5 left-5 z-50 hidden px-4 py-3 rounded-2xl bg-zinc-900 border border-emerald-500/40 text-xs font-bold text-emerald-300 shadow-xl"></div>
+
+    <script type="module">
+        import { supabase, DEFAULT_PRODUCTS, fetchProducts, createOrder, fetchOrderById } from './store-db.js';
+
+        const FALLBACK_IMG = 'https://placehold.co/600x450/18181b/10b981?text=Gymnastics+Pro';
+        const SHIPPING_FEE = 60;
+        const CATEGORY_LABELS = {
+            chalk: 'بودرة وماغنيسيوم',
+            grips: 'جوانتيات وحماية',
+            bands: 'أستك ومقاومة',
+            apparel: 'ملابس وإكسسوارات'
+        };
+        const STEP_LABELS = {
+            1: 'تم استلام الطلب',
+            2: 'جاري التجهيز والمراجعة',
+            3: 'خرج مع مندوب الشحن',
+            4: 'تم التسليم بنجاح'
         };
 
-        const DEFAULT_PRODUCTS = [
-            { id: 1, name: "بودرة ماغنيسيوم نقية (بلوك 8 قطع)", category: "chalk", price: 380, oldPrice: 450, badge: "الأكثر مبيعاً", stock: 25, sold: 9, image: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=700&q=80", description: "ماغنيسيوم طبيعي 100% لثبات مثالي لليدين أثناء تمارين العقلة والحلق." },
-            { id: 2, name: "جوانتي جمباز جلد طبيعي احترافي", category: "grips", price: 520, oldPrice: 650, badge: "جديد", stock: 15, sold: 4, image: "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=700&q=80", description: "حماية فائقة لراحة اليد والمعصم من الاحتكاك والتمزق أثناء التمرين." },
-            { id: 3, name: "مجموعة أستك مقاومة ومرونة (5 مستويات)", category: "bands", price: 420, oldPrice: 500, badge: "عرض خاص", stock: 20, sold: 6, image: "https://images.unsplash.com/photo-1598289431512-b97b0917affc?auto=format&fit=crop&w=700&q=80", description: "مثالية لتمارين الإطالة والمرونة وتقوية العضلات للاعبي الجمباز." },
-            { id: 4, name: "كرة ماغنيسيوم قابلة لإعادة التعبئة", category: "chalk", price: 160, oldPrice: 200, badge: "", stock: 18, sold: 5, image: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=700&q=80", description: "تقلل الفوضى وتوزع البودرة بالتساوي داخل حقيبة التمرين." },
-            { id: 5, name: "مشد معصم طبي داعم للجمباز", category: "grips", price: 240, oldPrice: 300, badge: "مميز", stock: 12, sold: 9, image: "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=700&q=80", description: "دعم قوي لمفصل الرسغ لتقليل الإجهاد أثناء حركات الارتكاز والهبوط." },
-            { id: 6, name: "حقيبة تدريب جمباز مقاومة للماء", category: "apparel", price: 680, oldPrice: 800, badge: "كمية محدودة", stock: 8, sold: 6, image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=80", description: "سعة كبيرة وجيوب مخصصة للملابس والبودرة وزجاجة المياه." }
-        ];
+        let products = [...DEFAULT_PRODUCTS];
+        let cart = JSON.parse(localStorage.getItem('gym_cart_v1') || '[]');
 
-        const ORDERS_DB = {
-            "GYM-1001": { customer: "عميل تجريبي", step: 3, eta: "متبقي 1 يوم عمل", note: "طلبك خرج الآن مع مندوب الشحن." }
-        };
-
-        function isSupabaseConfigured() {
-            return SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_PROJECT_REF") && SUPABASE_ANON_KEY.length > 20 && !SUPABASE_ANON_KEY.includes("PASTE_YOUR_ANON_KEY_HERE");
+        function sanitizeImageUrl(url) {
+            const raw = String(url || '').trim();
+            if (!raw) return FALLBACK_IMG;
+            if (/^(https?:\/\/|data:image\/(png|jpeg|jpg|webp|gif);base64,|\.{0,2}\/)/i.test(raw)) {
+                return raw;
+            }
+            return FALLBACK_IMG;
         }
 
-        async function sbFetch(path, options = {}) {
-            if (!isSupabaseConfigured()) throw new Error("Supabase not configured");
-            const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
-                ...options,
-                headers: {
-                    apikey: SUPABASE_ANON_KEY,
-                    Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-                    "Content-Type": "application/json",
-                    ...(options.headers || {})
-                }
+        function showToast(msg, isError = false) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.className = `fixed bottom-5 left-5 z-50 px-4 py-3 rounded-2xl border text-xs font-bold shadow-xl ${
+                isError
+                    ? 'bg-zinc-950 border-red-500/50 text-red-300'
+                    : 'bg-zinc-900 border-emerald-500/40 text-emerald-300'
+            }`;
+            el.classList.remove('hidden');
+            clearTimeout(showToast._t);
+            showToast._t = setTimeout(() => el.classList.add('hidden'), 3200);
+        }
+
+        function getRemainingStock(product) {
+            return Math.max(0, Number(product.stock || 0) - Number(product.sold || 0));
+        }
+
+        function saveCart() {
+            localStorage.setItem('gym_cart_v1', JSON.stringify(cart));
+            renderCart();
+        }
+
+        function renderProducts() {
+            const q = document.getElementById('search-input').value.trim().toLowerCase();
+            const cat = document.getElementById('category-filter').value;
+            const filtered = products.filter(p => {
+                const matchCat = cat === 'all' || p.category === cat;
+                const matchText = !q || String(p.name || '').toLowerCase().includes(q) || String(p.description || '').toLowerCase().includes(q);
+                return matchCat && matchText;
             });
-            if (!res.ok) throw new Error(`HTTP ${res.status}`);
-            const text = await res.text();
-            return text ? JSON.parse(text) : null;
-        }
 
-        let PRODUCTS = [...DEFAULT_PRODUCTS];
-        let activeFilter = "all";
-        let cart = JSON.parse(localStorage.getItem("gym_cart") || "[]");
-        let selectedPayment = "cod";
-        let currentTrackedOrderId = "";
-        let toastTimer = null;
+            document.getElementById('products-count-label').textContent = `عرض ${filtered.length} من أصل ${products.length} منتج`;
+            const grid = document.getElementById('products-grid');
 
-        function refreshIcons() {
-            if (window.lucide && typeof window.lucide.createIcons === "function") window.lucide.createIcons();
-        }
+            if (!filtered.length) {
+                grid.innerHTML = `<div class="col-span-full glass rounded-3xl p-10 text-center text-zinc-400 text-sm">لا توجد منتجات مطابقة للبحث.</div>`;
+                return;
+            }
 
-        function formatPrice(v) {
-            return `${Number(v || 0).toLocaleString("en-US")} ${STORE_CONFIG.currency}`;
-        }
-
-        function showToast(msg) {
-            const toast = document.getElementById("toast");
-            document.getElementById("toast-message").textContent = msg;
-            toast.classList.remove("toast-exit");
-            toast.classList.add("toast-enter");
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => { toast.classList.remove("toast-enter"); toast.classList.add("toast-exit"); }, 3000);
-        }
-
-        function setDbStatus(ok, text) {
-            const dot = document.getElementById("db-status-dot");
-            const lbl = document.getElementById("db-status-text");
-            dot.className = `w-2 h-2 rounded-full ${ok ? "bg-emerald-400" : "bg-amber-400"}`;
-            lbl.textContent = text;
-        }
-
-        function renderProducts(filter = activeFilter) {
-            activeFilter = filter;
-            const list = filter === "all" ? PRODUCTS : PRODUCTS.filter(p => p.category === filter);
-            document.getElementById("products-grid").innerHTML = list.map(p => {
-                const remaining = Math.max(0, Number(p.stock || 0) - Number(p.sold || 0));
-                const outOfStock = remaining <= 0;
+            grid.innerHTML = filtered.map(p => {
+                const rem = getRemainingStock(p);
+                const img = sanitizeImageUrl(p.image);
+                const hasDiscount = Number(p.oldPrice || 0) > Number(p.price || 0);
                 return `
-                    <article class="glass-card rounded-3xl overflow-hidden flex flex-col">
-                        <div class="aspect-[4/3] bg-zinc-900 overflow-hidden relative">
-                            <img src="${p.image || STORE_CONFIG.fallbackImg}" alt="${p.name}" class="w-full h-full object-cover" onerror="this.src='${STORE_CONFIG.fallbackImg}'">
-                            ${p.badge ? `<span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-zinc-950/85 border border-emerald-500/40 text-emerald-300 text-[11px] font-black">${p.badge}</span>` : ""}
+                    <article class="product-card glass rounded-3xl overflow-hidden flex flex-col">
+                        <div class="relative h-52 bg-zinc-900 overflow-hidden">
+                            <img src="${img}" alt="${p.name}" loading="lazy" class="product-img w-full h-full object-cover" onerror="this.src='${FALLBACK_IMG}'">
+                            ${p.badge ? `<span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-emerald-500 text-zinc-950 text-[11px] font-black">${p.badge}</span>` : ''}
+                            <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-zinc-950/85 text-[11px] font-bold ${rem > 0 ? 'text-emerald-300' : 'text-red-400'}">
+                                ${rem > 0 ? `متبقي ${rem}` : 'نفدت الكمية'}
+                            </span>
                         </div>
-                        <div class="p-5 flex-1 flex flex-col">
-                            <h3 class="text-base font-black text-white">${p.name}</h3>
-                            <p class="text-xs text-zinc-400 mt-1 mb-4 flex-1">${p.description || ""}</p>
-                            <div class="flex items-center justify-between pt-3 border-t border-white/10 gap-2">
+                        <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                            <div class="space-y-1.5">
+                                <div class="text-[11px] text-zinc-400 font-bold">${CATEGORY_LABELS[p.category] || 'معدات جمباز'}</div>
+                                <h3 class="text-base font-black text-white leading-snug">${p.name}</h3>
+                                <p class="text-xs text-zinc-400 line-clamp-2">${p.description || ''}</p>
+                            </div>
+                            <div class="flex items-center justify-between gap-3 pt-2 border-t border-white/5">
                                 <div>
-                                    <span class="text-lg font-black text-emerald-400">${formatPrice(p.price)}</span>
-                                    ${p.oldPrice ? `<span class="text-xs text-zinc-500 line-through mr-1.5">${formatPrice(p.oldPrice)}</span>` : ""}
+                                    <div class="text-lg font-black text-emerald-400">${Number(p.price || 0).toLocaleString('en-US')} ج.م</div>
+                                    ${hasDiscount ? `<div class="text-xs text-zinc-500 line-through">${Number(p.oldPrice).toLocaleString('en-US')} ج.م</div>` : ''}
                                 </div>
-                                <button type="button" ${outOfStock ? "disabled" : `onclick="addToCart(${p.id})"`} class="px-4 py-2 rounded-xl ${outOfStock ? "bg-zinc-800 text-zinc-500 cursor-not-allowed" : "bg-emerald-500 hover:bg-emerald-400 text-zinc-950"} font-black text-xs transition-all">
-                                    ${outOfStock ? "نفدت الكمية" : "أضف للسلة"}
+                                <button type="button" data-add-cart="${p.id}" ${rem <= 0 ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl bg-emerald-500 disabled:bg-zinc-800 disabled:text-zinc-500 hover:bg-emerald-400 text-zinc-950 text-xs font-black transition-all">
+                                    ${rem <= 0 ? 'غير متوفر' : 'أضف للسلة'}
                                 </button>
                             </div>
                         </div>
                     </article>
                 `;
-            }).join("");
-            refreshIcons();
+            }).join('');
         }
 
-        function saveCart() { localStorage.setItem("gym_cart", JSON.stringify(cart)); }
+        function renderCart() {
+            const count = cart.reduce((s, item) => s + Number(item.qty || 0), 0);
+            document.getElementById('cart-count').textContent = count;
 
-        function addToCart(id) {
-            const p = PRODUCTS.find(x => Number(x.id) === Number(id));
-            if (!p) return;
-            const remaining = Math.max(0, Number(p.stock || 0) - Number(p.sold || 0));
-            const ex = cart.find(x => Number(x.id) === Number(id));
-            const nextQty = (ex ? ex.qty : 0) + 1;
-            if (remaining > 0 && nextQty > remaining) return showToast(`المتوفر حالياً ${remaining} قطع فقط`);
-            if (ex) { ex.qty = nextQty; ex.price = Number(p.price); }
-            else cart.push({ id: Number(p.id), name: p.name, price: Number(p.price), image: p.image || STORE_CONFIG.fallbackImg, qty: 1 });
-            saveCart();
-            updateCartUI();
-            showToast(`تمت إضافة "${p.name}"`);
-        }
-
-        function updateQuantity(id, delta) {
-            const item = cart.find(x => Number(x.id) === Number(id));
-            if (!item) return;
-            item.qty += delta;
-            if (item.qty <= 0) cart = cart.filter(x => Number(x.id) !== Number(id));
-            saveCart();
-            updateCartUI();
-        }
-
-        function getShippingCost() {
-            const sel = document.getElementById("customer-city");
-            return parseInt(sel?.options[sel.selectedIndex]?.dataset?.shipping || "50", 10);
-        }
-
-        function updateCartUI() {
-            const totalQty = cart.reduce((s, i) => s + i.qty, 0);
-            document.getElementById("cart-badge").textContent = totalQty;
-            document.getElementById("cart-drawer-count").textContent = totalQty;
-            const box = document.getElementById("cart-items-container");
-            const formSec = document.getElementById("checkout-form-section");
-            const footer = document.getElementById("cart-footer");
-
+            const container = document.getElementById('cart-items');
             if (!cart.length) {
-                box.innerHTML = `<p class="text-center text-zinc-500 py-10 text-sm">السلة فارغة</p>`;
-                formSec.classList.add("hidden");
-                footer.classList.add("hidden");
+                container.innerHTML = `<div class="text-center text-zinc-500 text-sm py-12">السلة فارغة حالياً.</div>`;
+                document.getElementById('cart-subtotal').textContent = '0 ج.م';
+                document.getElementById('cart-shipping').textContent = '0 ج.م';
+                document.getElementById('cart-total').textContent = '0 ج.م';
+                document.getElementById('open-checkout-btn').disabled = true;
                 return;
             }
 
-            box.innerHTML = cart.map(i => `
-                <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-zinc-900 border border-white/10">
-                    <div class="min-w-0">
-                        <div class="text-xs font-black text-white truncate">${i.name}</div>
-                        <div class="text-xs text-emerald-400">${formatPrice(i.price)}</div>
+            let subtotal = 0;
+            container.innerHTML = cart.map(item => {
+                const lineTotal = Number(item.price || 0) * Number(item.qty || 0);
+                subtotal += lineTotal;
+                return `
+                    <div class="glass rounded-2xl p-3 flex items-center gap-3">
+                        <img src="${sanitizeImageUrl(item.image)}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover shrink-0" onerror="this.src='${FALLBACK_IMG}'">
+                        <div class="flex-1 min-w-0">
+                            <div class="text-xs font-black text-white truncate">${item.name}</div>
+                            <div class="text-[11px] text-emerald-400 font-bold mt-0.5">${Number(item.price).toLocaleString('en-US')} ج.م</div>
+                            <div class="flex items-center gap-2 mt-2">
+                                <button type="button" data-qty="${item.id}" data-delta="-1" class="w-6 h-6 rounded bg-zinc-800 text-xs font-black">-</button>
+                                <span class="text-xs font-bold">${item.qty}</span>
+                                <button type="button" data-qty="${item.id}" data-delta="1" class="w-6 h-6 rounded bg-zinc-800 text-xs font-black">+</button>
+                                <button type="button" data-remove-cart="${item.id}" class="mr-auto text-[11px] text-red-400 font-bold">حذف</button>
+                            </div>
+                        </div>
                     </div>
-                    <div class="flex items-center gap-2">
-                        <button type="button" onclick="updateQuantity(${i.id},-1)" class="w-7 h-7 rounded-lg bg-zinc-800 font-bold">-</button>
-                        <span class="text-xs font-black">${i.qty}</span>
-                        <button type="button" onclick="updateQuantity(${i.id},1)" class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold">+</button>
-                    </div>
-                </div>
-            `).join("");
+                `;
+            }).join('');
 
-            const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
-            const shipping = getShippingCost();
-            document.getElementById("cart-subtotal").textContent = formatPrice(subtotal);
-            document.getElementById("cart-shipping").textContent = formatPrice(shipping);
-            document.getElementById("cart-total").textContent = formatPrice(subtotal + shipping);
-            formSec.classList.remove("hidden");
-            footer.classList.remove("hidden");
+            const total = subtotal + SHIPPING_FEE;
+            document.getElementById('cart-subtotal').textContent = `${subtotal.toLocaleString('en-US')} ج.م`;
+            document.getElementById('cart-shipping').textContent = `${SHIPPING_FEE.toLocaleString('en-US')} ج.م`;
+            document.getElementById('cart-total').textContent = `${total.toLocaleString('en-US')} ج.م`;
+            document.getElementById('open-checkout-btn').disabled = false;
+            document.getElementById('checkout-summary').innerHTML = `
+                <span>عدد الأصناف: ${count}</span>
+                <span class="font-black text-emerald-400">الإجمالي: ${total.toLocaleString('en-US')} ج.م</span>
+            `;
         }
 
-        function toggleCart() {
-            const d = document.getElementById("cart-drawer");
-            const o = document.getElementById("cart-overlay");
-            const open = !d.classList.contains("-translate-x-full");
-            d.classList.toggle("-translate-x-full", open);
-            o.classList.toggle("opacity-0", open);
-            o.classList.toggle("pointer-events-none", open);
+        async function loadStoreProducts() {
+            const statusEl = document.getElementById('store-sync-status');
+            try {
+                const cloud = await fetchProducts();
+                if (cloud.length) {
+                    products = cloud;
+                    localStorage.setItem('gym_products_db', JSON.stringify(products));
+                }
+                statusEl.textContent = 'متصل ومحدث لحظياً ✓';
+                statusEl.className = 'text-[10px] text-emerald-400 mt-0.5';
+            } catch (err) {
+                const cached = JSON.parse(localStorage.getItem('gym_products_db') || 'null');
+                if (Array.isArray(cached) && cached.length) products = cached;
+                statusEl.textContent = 'وضع احتياطي محلي';
+                statusEl.className = 'text-[10px] text-amber-400 mt-0.5';
+            }
+            renderProducts();
         }
 
-        function selectPayment(method) {
-            selectedPayment = method;
-            ["cod", "instapay", "vodafone"].forEach(m => document.getElementById(`pay-${m}`).classList.toggle("active", m === method));
-            const info = document.getElementById("transfer-info-box");
-            const txt = document.getElementById("transfer-info-text");
-            if (method === "instapay") { txt.textContent = `حوّل على إنستا باي: ${STORE_CONFIG.instapayAddress}`; info.classList.remove("hidden"); }
-            else if (method === "vodafone") { txt.textContent = `حوّل على فودافون كاش: ${STORE_CONFIG.vodafoneCashNumber}`; info.classList.remove("hidden"); }
-            else info.classList.add("hidden");
+        function subscribeRealtime() {
+            supabase
+                .channel('storefront-products-live')
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'products' }, () => {
+                    loadStoreProducts();
+                })
+                .subscribe();
         }
 
-        async function checkoutViaWhatsApp() {
-            if (!cart.length) return showToast("السلة فارغة");
-            const name = document.getElementById("customer-name").value.trim();
-            const phone = document.getElementById("customer-phone").value.trim();
-            const city = document.getElementById("customer-city").value;
-            const address = document.getElementById("customer-address").value.trim();
-            const notes = document.getElementById("customer-notes").value.trim();
-            if (!name || !phone || !address) return showToast("أدخل الاسم والموبايل والعنوان");
+        // الأحداث
+        document.getElementById('search-input').addEventListener('input', renderProducts);
+        document.getElementById('category-filter').addEventListener('change', renderProducts);
 
-            const orderId = `GYM-${Math.floor(10000 + Math.random() * 90000)}`;
-            const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
-            const shipping = getShippingCost();
-            const total = subtotal + shipping;
-            const paymentLabel = selectedPayment === "instapay" ? "إنستا باي" : selectedPayment === "vodafone" ? "فودافون كاش" : "الدفع عند الاستلام";
+        document.getElementById('products-grid').addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-add-cart]');
+            if (!btn) return;
+            const id = Number(btn.dataset.addCart);
+            const product = products.find(p => Number(p.id) === id);
+            if (!product) return;
 
-            const orderObj = {
-                order_id: orderId, customer: name, phone, city, address, notes,
-                items: cart, subtotal, shipping, total, payment_method: paymentLabel,
-                step: 1, eta: "متبقي 2 - 3 أيام عمل", note: "تم تسجيل طلبك وجاري التجهيز."
+            const rem = getRemainingStock(product);
+            const existing = cart.find(item => Number(item.id) === id);
+            const nextQty = (existing?.qty || 0) + 1;
+            if (nextQty > rem) {
+                showToast('الكمية المطلوبة أكبر من المتاح في المخزون', true);
+                return;
+            }
+
+            if (existing) existing.qty = nextQty;
+            else cart.push({ id: product.id, name: product.name, price: Number(product.price), image: product.image, qty: 1 });
+
+            saveCart();
+            showToast(`تمت إضافة "${product.name}" إلى السلة`);
+        });
+
+        document.getElementById('cart-items').addEventListener('click', (e) => {
+            const qtyBtn = e.target.closest('[data-qty]');
+            const delBtn = e.target.closest('[data-remove-cart]');
+            if (qtyBtn) {
+                const id = Number(qtyBtn.dataset.qty);
+                const delta = Number(qtyBtn.dataset.delta);
+                const item = cart.find(x => Number(x.id) === id);
+                if (!item) return;
+                const product = products.find(p => Number(p.id) === id);
+                const rem = product ? getRemainingStock(product) : item.qty + delta;
+                const nextQty = item.qty + delta;
+                if (nextQty <= 0) cart = cart.filter(x => Number(x.id) !== id);
+                else if (nextQty > rem) {
+                    showToast('وصلت للحد الأقصى المتاح في المخزون', true);
+                    return;
+                } else item.qty = nextQty;
+                saveCart();
+            } else if (delBtn) {
+                const id = Number(delBtn.dataset.removeCart);
+                cart = cart.filter(x => Number(x.id) !== id);
+                saveCart();
+            }
+        });
+
+        const cartDrawer = document.getElementById('cart-drawer');
+        const checkoutModal = document.getElementById('checkout-modal');
+        document.getElementById('open-cart-btn').addEventListener('click', () => cartDrawer.classList.remove('hidden'));
+        document.getElementById('close-cart-btn').addEventListener('click', () => cartDrawer.classList.add('hidden'));
+        document.getElementById('cart-backdrop').addEventListener('click', () => cartDrawer.classList.add('hidden'));
+
+        document.getElementById('open-checkout-btn').addEventListener('click', () => {
+            cartDrawer.classList.add('hidden');
+            checkoutModal.classList.remove('hidden');
+            checkoutModal.classList.add('flex');
+        });
+        document.getElementById('close-checkout-btn').addEventListener('click', () => {
+            checkoutModal.classList.add('hidden');
+            checkoutModal.classList.remove('flex');
+        });
+        document.getElementById('checkout-backdrop').addEventListener('click', () => {
+            checkoutModal.classList.add('hidden');
+            checkoutModal.classList.remove('flex');
+        });
+
+        document.getElementById('open-track-btn').addEventListener('click', () => {
+            document.getElementById('track-section').scrollIntoView({ behavior: 'smooth' });
+            document.getElementById('track-order-id').focus();
+        });
+
+        document.getElementById('checkout-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!cart.length) return;
+
+            const btn = document.getElementById('submit-order-btn');
+            const orig = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = 'جاري إرسال الطلب...';
+
+            const subtotal = cart.reduce((s, item) => s + Number(item.price) * Number(item.qty), 0);
+            const orderId = `ORD-${Date.now().toString().slice(-6)}`;
+            const orderPayload = {
+                order_id: orderId,
+                customer: document.getElementById('cust-name').value.trim(),
+                phone: document.getElementById('cust-phone').value.trim(),
+                city: document.getElementById('cust-city').value.trim(),
+                address: document.getElementById('cust-address').value.trim(),
+                notes: document.getElementById('cust-notes').value.trim(),
+                payment_method: document.getElementById('cust-payment').value,
+                items: cart,
+                subtotal,
+                shipping: SHIPPING_FEE,
+                total: subtotal + SHIPPING_FEE,
+                step: 1,
+                eta: '2 - 4 أيام عمل',
+                note: 'تم تسجيل الطلب وبانتظار التأكيد'
             };
 
-            const log = JSON.parse(localStorage.getItem("gym_orders_log") || "{}");
-            log[orderId] = orderObj;
-            localStorage.setItem("gym_orders_log", JSON.stringify(log));
-            localStorage.setItem("gym_last_order_id", orderId);
-            updateLastOrderHint();
-
             try {
-                await sbFetch("orders?on_conflict=order_id", {
-                    method: "POST",
-                    headers: { Prefer: "resolution=merge-duplicates,return=representation" },
-                    body: JSON.stringify(orderObj)
-                });
-            } catch (_) {}
+                await createOrder(orderPayload);
+                const localOrders = JSON.parse(localStorage.getItem('gym_orders_log') || '{}');
+                localOrders[orderId] = orderPayload;
+                localStorage.setItem('gym_orders_log', JSON.stringify(localOrders));
 
-            const itemsText = cart.map((i, idx) => `${idx + 1}) ${i.name} × ${i.qty} = ${formatPrice(i.price * i.qty)}`).join("\n");
-            const msg = `*طلب جديد - ${STORE_CONFIG.name}*\n*رقم الطلب:* #${orderId}\nالاسم: ${name}\nالموبايل: ${phone}\nالمحافظة: ${city}\nالعنوان: ${address}\n----------------\n${itemsText}\n----------------\nالإجمالي: ${formatPrice(total)}\nالدفع: ${paymentLabel}${notes ? `\nملاحظات: ${notes}` : ""}`;
+                cart = [];
+                saveCart();
+                e.target.reset();
+                checkoutModal.classList.add('hidden');
+                checkoutModal.classList.remove('flex');
 
-            cart = [];
-            saveCart();
-            updateCartUI();
-            window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
-        }
-
-        function openGeneralWhatsApp() {
-            window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent("مرحباً، أريد الاستفسار عن المنتجات.")}`, "_blank", "noopener,noreferrer");
-        }
-
-        function updateLastOrderHint() {
-            const last = localStorage.getItem("gym_last_order_id");
-            if (last) {
-                document.getElementById("last-order-id-badge").textContent = last;
-                document.getElementById("last-order-hint").classList.remove("hidden");
+                document.getElementById('track-order-id').value = orderId;
+                showToast(`تم تأكيد طلبك بنجاح! رقم الطلب: ${orderId}`);
+                document.getElementById('track-form').dispatchEvent(new Event('submit'));
+            } catch (err) {
+                showToast(`تعذر إرسال الطلب: ${err?.message || err}`, true);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = orig;
             }
-        }
+        });
 
-        function fillLastOrderId() {
-            const last = localStorage.getItem("gym_last_order_id");
-            if (last) { document.getElementById("track-order-input").value = last; showTrackingResult(last); }
-        }
-
-        function handleTrackOrder(e) {
+        document.getElementById('track-form').addEventListener('submit', async (e) => {
             e.preventDefault();
-            const id = document.getElementById("track-order-input").value.trim().toUpperCase().replace(/^#/, "");
-            if (!id) return showToast("أدخل رقم الطلب");
-            showTrackingResult(id);
-        }
+            const code = document.getElementById('track-order-id').value.trim().toUpperCase();
+            const resultBox = document.getElementById('track-result');
+            resultBox.classList.remove('hidden');
+            resultBox.innerHTML = `<div class="text-zinc-400">جاري البحث عن الطلب...</div>`;
 
-        async function showTrackingResult(orderId) {
-            currentTrackedOrderId = orderId;
-            document.getElementById("track-res-id").textContent = `#${orderId}`;
-            let order = null;
             try {
-                const rows = await sbFetch(`orders?order_id=eq.${encodeURIComponent(orderId)}&limit=1`);
-                if (rows && rows[0]) order = rows[0];
-            } catch (_) {}
-            if (!order) {
-                const log = JSON.parse(localStorage.getItem("gym_orders_log") || "{}");
-                order = log[orderId] || ORDERS_DB[orderId];
-            }
-            if (order) {
-                document.getElementById("track-res-eta").textContent = order.eta || "1 - 2 يوم";
-                document.getElementById("track-res-status-msg").textContent = order.note || "قيد التجهيز";
-                const step = Number(order.step) || 1;
-                [1, 2, 3, 4].forEach(i => {
-                    const el = document.getElementById(`track-step-${i}`);
-                    el.className = i <= step
-                        ? "p-3 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-center text-xs font-black"
-                        : "p-3 rounded-2xl bg-zinc-900 border border-white/10 text-zinc-500 text-center text-xs font-bold";
-                });
-            } else {
-                document.getElementById("track-res-eta").textContent = "تواصل معنا";
-                document.getElementById("track-res-status-msg").textContent = "لم يتم العثور على الطلب بعد.";
-            }
-            document.getElementById("tracking-result").classList.remove("hidden");
-        }
-
-        function askAboutTrackedOrder() {
-            const id = currentTrackedOrderId || document.getElementById("track-order-input").value.trim();
-            window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(`استفسار عن الطلب #${id}`)}`, "_blank", "noopener,noreferrer");
-        }
-
-        async function loadProducts() {
-            try {
-                const rows = await sbFetch("products?select=*&order=id.asc");
-                if (Array.isArray(rows) && rows.length) {
-                    PRODUCTS = rows.map(r => ({ ...r, oldPrice: r.old_price ?? r.oldPrice ?? 0 }));
-                    localStorage.setItem("gym_products_db", JSON.stringify(PRODUCTS));
-                    setDbStatus(true, "متصل بقاعدة البيانات Supabase");
-                    renderProducts(activeFilter);
+                let order = await fetchOrderById(code);
+                if (!order) {
+                    const localOrders = JSON.parse(localStorage.getItem('gym_orders_log') || '{}');
+                    order = localOrders[code] || null;
+                }
+                if (!order) {
+                    resultBox.innerHTML = `<div class="text-red-400 font-bold">لم يتم العثور على طلب برقم ${code}.</div>`;
                     return;
                 }
-            } catch (_) {}
-            const cached = JSON.parse(localStorage.getItem("gym_products_db") || "[]");
-            if (Array.isArray(cached) && cached.length) PRODUCTS = cached;
-            setDbStatus(false, "وضع محلي (أضف مفاتيح Supabase للمزامنة السحابية)");
-            renderProducts(activeFilter);
-        }
-
-        document.addEventListener("DOMContentLoaded", () => {
-            renderProducts("all");
-            updateCartUI();
-            updateLastOrderHint();
-            loadProducts();
-            document.querySelectorAll(".filter-btn").forEach(b => b.addEventListener("click", () => renderProducts(b.dataset.filter)));
-            refreshIcons();
+                const step = Number(order.step || 1);
+                resultBox.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="font-black text-emerald-400" dir="ltr">#${order.order_id}</div>
+                        <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-black">
+                            المرحلة ${step} من 4 — ${STEP_LABELS[step] || 'قيد المعالجة'}
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs text-zinc-300 pt-2 border-t border-white/10">
+                        <div>العميل: <strong class="text-white">${order.customer || '-'}</strong></div>
+                        <div>الوقت المتوقع: <strong class="text-white">${order.eta || 'غير محدد'}</strong></div>
+                        <div>الإجمالي: <strong class="text-emerald-400">${Number(order.total || 0).toLocaleString('en-US')} ج.م</strong></div>
+                    </div>
+                    ${order.note ? `<div class="text-xs text-amber-300 bg-amber-500/10 border border-amber-500/20 rounded-xl p-3">ملاحظة الإدارة: ${order.note}</div>` : ''}
+                `;
+            } catch (err) {
+                resultBox.innerHTML = `<div class="text-red-400 font-bold">تعذر تتبع الطلب: ${err?.message || err}</div>`;
+            }
         });
+
+        renderCart();
+        loadStoreProducts();
+        subscribeRealtime();
     </script>
 </body>
 </html>
