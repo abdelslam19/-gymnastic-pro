@@ -1,7 +1,7 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
-export const SUPABASE_URL = 'YOUR_SUPABASE_URL';
-export const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+export const SUPABASE_URL = 'https://tpgiuzzfvwypvdxkqjrw.supabase.co';
+export const SUPABASE_ANON_KEY = 'sb_publishable_zw7XvofDlIgRk8pNqI-OSw_MIoOuHIh';
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
@@ -33,7 +33,7 @@ export async function fetchProducts() {
   const { data, error } = await supabase
     .from('products')
     .select('*')
-    .order('id', { ascending: false });
+    .order('id', { ascending: true });
 
   if (error) throw error;
   return (data || []).map(mapDbProduct);
@@ -41,16 +41,16 @@ export async function fetchProducts() {
 
 export async function upsertProduct(product) {
   const payload = {
-    id: product.id,
+    id: Number(product.id),
     name: product.name,
     category: product.category,
     badge: product.badge || '',
-    price: product.price,
-    old_price: product.oldPrice || 0,
-    stock: product.stock,
-    sold: product.sold,
-    image: product.image,
-    description: product.description,
+    price: Number(product.price) || 0,
+    old_price: Number(product.oldPrice ?? product.old_price ?? 0) || 0,
+    stock: Number(product.stock) || 0,
+    sold: Number(product.sold) || 0,
+    image: product.image || '',
+    description: product.description || '',
     updated_at: new Date().toISOString()
   };
 
@@ -92,7 +92,7 @@ export async function fetchOrders() {
 export async function updateOrderStatus(orderId, { step, eta, note }) {
   const { error } = await supabase
     .from('orders')
-    .update({ step, eta, note })
+    .update({ step, eta, note, updated_at: new Date().toISOString() })
     .eq('order_id', orderId);
 
   if (error) throw error;
